@@ -9,10 +9,13 @@ export const SITE = {
 };
 
 /**
- * Form service that receives the messages.
+ * Web3Forms delivers the messages by email. The access key is public by design.
  * With an empty `url`, the visitor's mail app opens with the message filled in.
  */
-export const CONTACT_FORM = { url: '', key: '' };
+export const CONTACT_FORM = {
+  url: 'https://api.web3forms.com/submit',
+  key: '20a853bd-5dfd-454b-85ff-43f26c197945',
+};
 
 export const PATHS: Record<Lang, string> = { ro: '/', en: '/en/' };
 
