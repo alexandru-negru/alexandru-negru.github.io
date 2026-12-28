@@ -108,7 +108,7 @@ export const CV_RO: Cv = {
         'Tailwind CSS',
         'NSwag',
       ],
-      link: 'https://github.com/alexandrunegru54/skillmap-server',
+      link: 'https://github.com/alexandru-negru/skillmap-server',
     },
     {
       id: 'ws',
