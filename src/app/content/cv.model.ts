@@ -23,7 +23,7 @@ export interface Row {
 
 export interface Cv {
   seo: { title: string; description: string };
-  /** Language of the PDF behind the main download button */
+  /** PDF shown first on the CV page */
   cvLang: 'ro' | 'en';
   role: string;
   tagline: string;
@@ -43,13 +43,13 @@ export interface Cv {
     now: string;
   };
   chart: Record<'caption' | 'before' | 'after' | 'result', string>;
-  actions: Record<'email' | 'download' | 'source' | 'top' | 'copy' | 'copied', string>;
+  actions: Record<'email' | 'view' | 'download' | 'source' | 'top' | 'copy' | 'copied', string>;
   contact: {
     direct: string;
     profiles: string;
     localTime: string;
-    files: { lang: string; label: string }[];
   };
+  viewer: Record<'back' | 'noViewer' | 'open', string>;
   form: Record<
     | 'title'
     | 'intro'

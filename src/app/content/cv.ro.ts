@@ -237,6 +237,7 @@ export const CV_RO: Cv = {
   },
   actions: {
     email: 'Scrie-mi',
+    view: 'Vezi CV',
     download: 'Descarcă CV',
     source: 'Cod sursă',
     top: 'Înapoi sus',
@@ -247,16 +248,11 @@ export const CV_RO: Cv = {
     direct: 'Direct pe email',
     profiles: 'Profiluri și CV',
     localTime: 'Ora la Chișinău, Moldova',
-    files: [
-      {
-        lang: 'RO',
-        label: 'Română, PDF',
-      },
-      {
-        lang: 'EN',
-        label: 'Engleză, PDF',
-      },
-    ],
+  },
+  viewer: {
+    back: 'Înapoi la pagină',
+    noViewer: 'Browserul tău nu afișează PDF-uri în pagină.',
+    open: 'Deschide CV-ul',
   },
   form: {
     title: 'Scrie-mi',

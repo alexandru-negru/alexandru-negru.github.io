@@ -1,0 +1,63 @@
+app-cv-file {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+app-cv-file header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  width: 100%;
+  padding-block: 12px;
+}
+app-cv-file h1 {
+  align-self: center;
+  margin: 0 auto;
+  padding: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+app-cv-file main {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding-bottom: 24px;
+}
+app-cv-file iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.get {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.get:hover {
+  background: #fff;
+  color: var(--bg);
+}
+app-cv-file main .get {
+  margin-top: 20px;
+}
+@media (max-width: 560px) {
+  app-cv-file h1 {
+    order: 1;
+    flex: 1 1 calc(100% - 200px);
+  }
+  app-cv-file .lang {
+    margin-left: auto;
+  }
+  app-cv-file header .get {
+    order: 2;
+    padding-inline: 14px;
+  }
+}

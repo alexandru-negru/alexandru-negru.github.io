@@ -29,24 +29,18 @@
       </article>
       <article app-node>
         <h3>{{ cv.contact.profiles }}</h3>
-        <dl>
+        <p class="links">
           @for (profile of profiles; track profile.name) {
-            <div>
-              <dt>{{ profile.name }}</dt>
-              <dd>
-                <a [href]="profile.url" target="_blank" rel="noopener me">{{ profile.label }}</a>
-              </dd>
-            </div>
+            <a [href]="profile.url" target="_blank" rel="noopener me">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path [attr.d]="profile.icon" /></svg>
+              {{ profile.name }}
+            </a>
           }
-          <div>
-            <dt>CV</dt>
-            <dd class="fis">
-              @for (file of files; track file.lang) {
-                <a class="lin" [href]="file.url" download>{{ file.label }}</a>
-              }
-            </dd>
-          </div>
-        </dl>
+          <a [routerLink]="cvPath">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path [attr.d]="cvIcon" /></svg>
+            CV
+          </a>
+        </p>
       </article>
     </div>
   </div>

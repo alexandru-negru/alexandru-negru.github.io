@@ -30,4 +30,21 @@ describe('Seo', () => {
     expect(node('ProfilePage')['@id']).toBe('https://alexandru-negru.github.io/en/');
     expect(node('ProfilePage').mainEntity!['@id']).toBe(node('Person')['@id']);
   });
+
+  it('keeps the CV viewer out of search results and restores the page tags afterwards', () => {
+    const document = TestBed.inject(DOCUMENT);
+    const seo = TestBed.inject(Seo);
+    const robots = () => document.querySelector('meta[name=robots]')?.getAttribute('content');
+
+    seo.apply('ru', 'cv');
+    expect(robots()).toContain('noindex');
+    expect(document.querySelector('link[rel=canonical]')?.getAttribute('href')).toBe(
+      'https://alexandru-negru.github.io/ru/cv/',
+    );
+    expect(document.getElementById('structured-data')).toBeNull();
+
+    seo.apply('ru');
+    expect(robots()).not.toContain('noindex');
+    expect(document.getElementById('structured-data')).not.toBeNull();
+  });
 });

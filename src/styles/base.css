@@ -50,7 +50,7 @@ a {
   text-decoration: none;
   transition: color 0.15s var(--ease);
 }
-[target='_blank']:not(.main, .mail) {
+[target='_blank']:not(.main, .mail, .get, .links a) {
   background: linear-gradient(var(--work), var(--work)) 0 calc(100% - 8px) / 100% 2px no-repeat;
 }
 .body a[target='_blank'] {
@@ -75,7 +75,7 @@ a {
     background-position-x: 0;
   }
 }
-[target='_blank']:not(.main, .mail):hover {
+[target='_blank']:not(.main, .mail, .get, .links a):hover {
   animation: redraw 0.6s var(--ease);
 }
 a:hover {
@@ -150,7 +150,8 @@ button:hover {
   border: 1px solid var(--line);
   border-radius: 8px;
 }
-.lang a {
+.lang a,
+.lang button {
   display: grid;
   place-content: center;
   padding: 0 12px;
@@ -158,14 +159,20 @@ button:hover {
   text-decoration: none;
   transition: background-color 0.15s var(--ease);
 }
-.lang a + a {
+.lang button {
+  height: auto;
+  border: 0;
+  border-radius: 0;
+}
+.lang > * + * {
   border-left: 1px solid var(--line);
 }
 .lang a:hover,
-.lang [aria-current] {
+.lang [aria-current],
+.lang [aria-pressed='true'] {
   background: var(--plate);
 }
-.lang a:focus-visible {
+.lang > :focus-visible {
   outline-offset: -3px;
 }
 

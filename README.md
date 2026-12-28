@@ -17,6 +17,7 @@ npm run build    # rezultatul: dist/cv-online/browser
 
 - `src/app/content` – textele, câte un fișier pentru fiecare limbă
 - `src/app/cv-page` – pagina și secțiunile ei
+- `src/app/cv-file` – pagina care deschide CV-ul în PDF (`/cv/`, `/en/cv/`, `/ru/cv/`)
 - `src/app/motion` – animațiile
 - `src/app/core/seo.ts` – titlul, descrierea, hreflang și datele structurate
 - `src/app/site.ts` – adresa site-ului, emailul, linkurile și serviciul pentru formular
