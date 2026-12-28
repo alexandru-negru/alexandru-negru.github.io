@@ -237,6 +237,7 @@ export const CV_RU: Cv = {
     result: 'в 2\u2060-\u20605 раз меньше',
   },
   actions: {
+    theme: 'Сменить тему',
     email: 'Написать',
     view: 'Открыть CV',
     download: 'Скачать CV',

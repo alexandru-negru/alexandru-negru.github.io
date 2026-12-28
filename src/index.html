@@ -7,6 +7,16 @@
     <meta name="theme-color" content="#101211" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <script>
+      // Set the theme before the first paint: the saved choice, otherwise the system one
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch {}
+        theme ||= matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        if (theme === 'light') document.querySelector('meta[name=theme-color]').content = '#eef0ef';
+      })();
       // Hide the top of the page until the intro starts; show it anyway if the scripts fail to load
       if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
         document.documentElement.classList.add('intro-wait');
