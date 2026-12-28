@@ -88,8 +88,13 @@ a {
   text-decoration: none;
   transition: color 0.15s var(--ease);
 }
-.soc a {
+.soc a,
+.body a[target='_blank']:not(.mail, .links a) {
   background: linear-gradient(var(--work), var(--work)) 0 calc(100% - 8px) / 100% 2px no-repeat;
+}
+.body a[target='_blank']:not(.links a) {
+  padding-bottom: 4px;
+  background-position: 0 100%;
 }
 @keyframes redraw {
   0% {
@@ -109,7 +114,8 @@ a {
     background-position-x: 0;
   }
 }
-.soc a:hover {
+.soc a:hover,
+.body a[target='_blank']:not(.mail, .links a):hover {
   animation: redraw 0.6s var(--ease);
 }
 a:hover {
