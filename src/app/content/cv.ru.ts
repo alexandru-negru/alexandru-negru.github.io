@@ -237,7 +237,8 @@ export const CV_RU: Cv = {
   },
   actions: {
     email: 'Написать',
-    download: 'Скачать CV (EN)',
+    view: 'Открыть CV',
+    download: 'Скачать CV',
     source: 'Исходный код',
     top: 'Наверх',
     copy: 'Копировать адрес',
@@ -247,16 +248,11 @@ export const CV_RU: Cv = {
     direct: 'Напрямую по почте',
     profiles: 'Профили и CV',
     localTime: 'Время в Кишинёве, Молдова',
-    files: [
-      {
-        lang: 'RO',
-        label: 'На румынском, PDF',
-      },
-      {
-        lang: 'EN',
-        label: 'На английском, PDF',
-      },
-    ],
+  },
+  viewer: {
+    back: 'Назад на страницу',
+    noViewer: 'Ваш браузер не показывает PDF внутри страницы.',
+    open: 'Открыть CV',
   },
   form: {
     title: 'Напишите мне',

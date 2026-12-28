@@ -10,20 +10,26 @@ export class Seo {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
 
-  apply(lang: Lang): void {
-    const { seo } = CVS[lang];
-    const url = SITE.url + PATHS[lang];
+  apply(lang: Lang, page: 'home' | 'cv' = 'home'): void {
+    const isCv = page === 'cv';
+    const { description, ...seo } = CVS[lang].seo;
+    const title = isCv ? `${SITE.name}, CV` : seo.title;
+    const address = (code: Lang) => SITE.url + PATHS[code] + (isCv ? 'cv/' : '');
+    const url = address(lang);
 
     this.document.documentElement.lang = lang;
-    this.title.setTitle(seo.title);
-    this.meta.updateTag({ name: 'description', content: seo.description });
+    this.title.setTitle(title);
+    this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ name: 'author', content: SITE.name });
-    this.meta.updateTag({ name: 'robots', content: 'index, follow, max-image-preview:large' });
+    this.meta.updateTag({
+      name: 'robots',
+      content: isCv ? 'noindex, follow' : 'index, follow, max-image-preview:large',
+    });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     const og = {
       type: 'profile',
-      title: seo.title,
-      description: seo.description,
+      title,
+      description,
       url,
       image: SITE.url + '/og.jpg',
       'image:width': '1200',
@@ -45,9 +51,10 @@ export class Seo {
     this.meta.updateTag({ property: 'profile:last_name', content: 'Negru' });
 
     this.link('canonical', '', url);
-    for (const { code } of LANGS) this.link('alternate', code, SITE.url + PATHS[code]);
-    this.link('alternate', 'x-default', SITE.url + PATHS.ro);
-    this.structuredData(lang, url);
+    for (const { code } of LANGS) this.link('alternate', code, address(code));
+    this.link('alternate', 'x-default', address('ro'));
+    if (isCv) this.document.getElementById('structured-data')?.remove();
+    else this.structuredData(lang, url);
   }
 
   private link(rel: string, hreflang: string, href: string): void {

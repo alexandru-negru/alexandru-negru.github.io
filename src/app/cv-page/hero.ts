@@ -1,9 +1,11 @@
-import { Component } from '@angular/core';
-import { injectCv } from '../shared/lang';
-import { SITE, cvFile } from '../site';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { LANG, injectCv } from '../shared/lang';
+import { PATHS, SITE } from '../site';
 
 @Component({
   selector: 'header[app-hero]',
+  imports: [RouterLink],
   template: `
     <h1>
       <span class="m" data-split><span>Alexandru</span></span
@@ -28,7 +30,7 @@ import { SITE, cvFile } from '../site';
         <a class="main" [href]="'mailto:' + site.email" target="_blank" rel="noopener">{{
           cv.actions.email
         }}</a>
-        <a class="pdf" [href]="file" download>{{ cv.actions.download }}</a>
+        <a class="pdf" [routerLink]="cvPath">{{ cv.actions.view }}</a>
         <span class="soc">
           <a [href]="site.linkedin" target="_blank" rel="noopener me">LinkedIn</a>
           <a [href]="site.github" target="_blank" rel="noopener me">GitHub</a>
@@ -40,5 +42,5 @@ import { SITE, cvFile } from '../site';
 export class Hero {
   protected readonly cv = injectCv();
   protected readonly site = SITE;
-  protected readonly file = cvFile(this.cv.cvLang);
+  protected readonly cvPath = PATHS[inject(LANG)] + 'cv/';
 }
