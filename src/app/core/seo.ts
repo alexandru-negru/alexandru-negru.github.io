@@ -2,7 +2,10 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { CVS } from '../content/cv';
 import { Lang } from '../content/cv.model';
+import { SKILLMAP } from '../content/skillmap';
 import { LANGS, PATHS, SITE } from '../site';
+
+const FOLDERS = { home: '', cv: 'cv/', skillmap: 'skillmap/' };
 
 @Injectable({ providedIn: 'root' })
 export class Seo {
@@ -10,11 +13,11 @@ export class Seo {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
 
-  apply(lang: Lang, page: 'home' | 'cv' = 'home'): void {
+  apply(lang: Lang, page: keyof typeof FOLDERS = 'home'): void {
     const isCv = page === 'cv';
-    const { description, ...seo } = CVS[lang].seo;
+    const { description, ...seo } = page === 'skillmap' ? SKILLMAP[lang].seo : CVS[lang].seo;
     const title = isCv ? `${SITE.name}, CV` : seo.title;
-    const address = (code: Lang) => SITE.url + PATHS[code] + (isCv ? 'cv/' : '');
+    const address = (code: Lang) => SITE.url + PATHS[code] + FOLDERS[page];
     const url = address(lang);
 
     this.document.documentElement.lang = lang;
@@ -27,7 +30,7 @@ export class Seo {
     });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     const og = {
-      type: 'profile',
+      type: page === 'home' ? 'profile' : 'website',
       title,
       description,
       url,
@@ -54,7 +57,8 @@ export class Seo {
     for (const { code } of LANGS) this.link('alternate', code, address(code));
     this.link('alternate', 'x-default', address('ro'));
     if (isCv) this.document.getElementById('structured-data')?.remove();
-    else this.structuredData(lang, url);
+    else
+      this.structuredData(page === 'skillmap' ? this.project(lang, url) : this.profile(lang, url));
   }
 
   private link(rel: string, hreflang: string, href: string): void {
@@ -69,7 +73,33 @@ export class Seo {
     link.setAttribute('href', href);
   }
 
-  private structuredData(lang: Lang, url: string): void {
+  private project(lang: Lang, url: string): object[] {
+    const { title, description } = SKILLMAP[lang].seo;
+    const author = { '@type': 'Person', '@id': SITE.url + '/#person', name: SITE.name };
+    const code = {
+      '@type': 'SoftwareSourceCode',
+      name: 'SkillMap',
+      description: SKILLMAP[lang].lead,
+      codeRepository: SITE.github + '/skillmap-server',
+      programmingLanguage: ['C#', 'TypeScript'],
+      dateCreated: '2025',
+      author: { '@id': author['@id'] },
+    };
+    return [
+      {
+        '@type': 'WebPage',
+        '@id': url,
+        url,
+        name: title,
+        description,
+        inLanguage: lang,
+        mainEntity: code,
+      },
+      { ...author, url: SITE.url + '/', sameAs: [SITE.linkedin, SITE.github] },
+    ];
+  }
+
+  private profile(lang: Lang, url: string): object[] {
     const cv = CVS[lang];
     const person = {
       '@type': 'Person',
@@ -110,7 +140,11 @@ export class Seo {
       isPartOf: { '@id': website['@id'] },
       mainEntity: { '@id': person['@id'] },
     };
-    const data = { '@context': 'https://schema.org', '@graph': [page, website, person] };
+    return [page, website, person];
+  }
+
+  private structuredData(graph: object[]): void {
+    const data = { '@context': 'https://schema.org', '@graph': graph };
     let script = this.document.getElementById('structured-data');
     if (!script) {
       script = this.document.createElement('script');

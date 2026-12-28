@@ -47,4 +47,15 @@ describe('Seo', () => {
     expect(robots()).not.toContain('noindex');
     expect(document.getElementById('structured-data')).not.toBeNull();
   });
+
+  it('gives the project page its own address, title and data in every language', () => {
+    const document = TestBed.inject(DOCUMENT);
+    TestBed.inject(Seo).apply('en', 'skillmap');
+    const href = (selector: string) => document.querySelector(selector)?.getAttribute('href');
+
+    expect(document.title).toContain('SkillMap');
+    expect(href('link[rel=canonical]')).toBe('https://alexandru-negru.github.io/en/skillmap/');
+    expect(href('link[hreflang=ro]')).toBe('https://alexandru-negru.github.io/skillmap/');
+    expect(document.getElementById('structured-data')?.textContent).toContain('SoftwareSourceCode');
+  });
 });

@@ -20,8 +20,6 @@
   h1 {
     font-size: clamp(40px, 11.6vw, 88px);
   }
-  .pic {
-  }
   .side {
     position: static;
   }
