@@ -1,0 +1,41 @@
+# Alexandru Negru
+
+> Full Stack Developer in Chișinău, Moldova, working in IT since 2021. Specialized in .NET, Angular and PostgreSQL, with experience in CRM systems, business workflows, integration with external systems and AI solutions.
+
+This website is the online CV of Alexandru Negru (also written Negru Alexandru), in Romanian and English.
+
+## Experience
+
+- Full Stack Developer, AC Technologies LTD, November 2023 to present: enterprise platform for managing commercial relationships and documents between companies.
+- Software Engineer, Moldtelecom, September 2022 to November 2023: customer support CRM system in the telecommunications industry.
+- Information Systems Technician, Moldtelecom, August 2021 to September 2022: maintenance of enterprise desktop and web applications.
+
+## Projects
+
+- [SkillMap](https://github.com/alexandru-negru/skillmap-server): online learning platform, Bachelor's thesis on application optimization (.NET 9, Angular 19, PostgreSQL).
+- Web scraping and company monitoring service: tracks web sources and notifies subscribers of new data about companies (C#, .NET Web API, PostgreSQL, Selenium).
+
+## Skills
+
+- Backend: C#, .NET, ASP.NET Core, ASP.NET Boilerplate, Entity Framework Core, REST API
+- Frontend: Angular, TypeScript, RxJS, Angular Material, Vue.js, Tailwind CSS
+- Databases: PostgreSQL, SQL Server, Oracle SQL
+- AI and automation: OpenAI (GPT), Claude, AI agents, RAG, chatbots, Telegram Bot API
+
+## Education
+
+- Bachelor of Computer Science, Ion Creangă State Pedagogical University, 2021 to 2025
+- College Diploma, Database Administration, Center of Excellence in Informatics and Information Technologies, 2017 to 2021
+
+## Pages
+
+- [CV in English](https://alexandru-negru.github.io/en/)
+- [CV in Romanian](https://alexandru-negru.github.io/)
+- [CV in English, PDF](https://alexandru-negru.github.io/cv/CV_Negru_Alexandru_EN.pdf)
+- [CV in Romanian, PDF](https://alexandru-negru.github.io/cv/CV_Negru_Alexandru_RO.pdf)
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/alexandru-negru-6431b5209)
+- [GitHub](https://github.com/alexandru-negru)
+- [Contact form](https://alexandru-negru.github.io/en/#contact)

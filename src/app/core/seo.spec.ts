@@ -21,6 +21,11 @@ describe('Seo', () => {
 
     const data = document.querySelectorAll('script[type="application/ld+json"]');
     expect(data.length).toBe(1);
-    expect(JSON.parse(data[0].textContent!).mainEntity.name).toBe('Alexandru Negru');
+    const graph: { '@type': string; '@id': string; mainEntity?: { '@id': string } }[] = JSON.parse(
+      data[0].textContent!,
+    )['@graph'];
+    const node = (type: string) => graph.find((item) => item['@type'] === type)!;
+    expect(node('ProfilePage')['@id']).toBe('https://alexandru-negru.github.io/en/');
+    expect(node('ProfilePage').mainEntity!['@id']).toBe(node('Person')['@id']);
   });
 });
