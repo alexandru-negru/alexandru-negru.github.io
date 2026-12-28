@@ -17,7 +17,7 @@ form {
 }
 label {
   display: block;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--two);
 }
 .lat {
@@ -35,7 +35,7 @@ textarea {
   color: var(--ink);
   background: var(--field);
   border: 1px solid var(--field-line);
-  border-radius: 8px;
+  border-radius: 6px;
   transition:
     border-color 0.15s var(--ease),
     background-color 0.15s var(--ease);
@@ -57,16 +57,7 @@ textarea {
   left: -9999px;
 }
 .trimite {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
-  padding: 0 20px;
-  font-weight: 500;
   justify-self: start;
-}
-.trimite:hover {
-  color: var(--bg);
-  background: var(--strong);
 }
 .trimite:disabled {
   opacity: 0.6;
@@ -94,21 +85,13 @@ form .note {
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 4px 28px;
 }
 .links a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  text-decoration: none;
-  transition: background-color 0.15s var(--ease);
-}
-.links a:hover {
-  background: var(--plate);
 }
 .links svg {
   width: 20px;
@@ -124,7 +107,7 @@ form .note {
   padding-block: 20px 28px;
   border-top: 1px solid var(--line);
   color: var(--mute);
-  font-size: 15px;
+  font-size: 16px;
 }
 .jos a {
   color: var(--ink);

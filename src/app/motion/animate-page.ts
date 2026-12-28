@@ -104,9 +104,9 @@ function heroIntro($$: QueryAll): void {
   gsap.from($$('h1 .m>span'), { yPercent: 110, duration: 0.8, stagger: 0.032, ease: OUT });
   gsap.fromTo(
     picture,
-    { clipPath: 'inset(100% 0% 0% 0% round 12px)' },
+    { clipPath: 'inset(100% 0% 0% 0%)' },
     {
-      clipPath: 'inset(0% 0% 0% 0% round 12px)',
+      clipPath: 'inset(0% 0% 0% 0%)',
       duration: 1.1,
       delay: 0.15,
       ease: 'power3.inOut',
@@ -114,14 +114,6 @@ function heroIntro($$: QueryAll): void {
     },
   );
   gsap.from(picture, { '--z': 1.18, duration: 1.7, delay: 0.15, ease: OUT });
-  gsap.from($$('.free,.say,.say+p,.go'), {
-    opacity: 0,
-    y: 14,
-    duration: 0.7,
-    stagger: 0.09,
-    delay: 0.25,
-    ease: OUT,
-  });
 }
 
 function revealOnScroll($: Query, $$: QueryAll): void {
@@ -133,36 +125,13 @@ function revealOnScroll($: Query, $$: QueryAll): void {
       scrollTrigger: onAppear(title.parentElement!, 0.9),
     }),
   );
-  $$('.body').forEach((body) =>
-    gsap.from(body.children, {
-      opacity: 0,
-      y: 16,
-      duration: 0.6,
-      stagger: 0.07,
-      ease: OUT,
-      scrollTrigger: onAppear(body, 0.84),
-    }),
+  $$('dl div').forEach((row) =>
+    gsap.fromTo(
+      row,
+      { '--s': 0 },
+      { '--s': 1, duration: 0.7, ease: OUT, scrollTrigger: onAppear(row, 0.9) },
+    ),
   );
-  $$('.body ul').forEach((list) =>
-    gsap.from(list.children, {
-      opacity: 0,
-      x: -14,
-      duration: 0.5,
-      stagger: 0.07,
-      ease: OUT,
-      scrollTrigger: onAppear(list, 0.86),
-    }),
-  );
-  $$('dl div').forEach((row) => {
-    const timeline = gsap
-      .timeline({ scrollTrigger: onAppear(row, 0.9) })
-      .fromTo(row, { '--s': 0 }, { '--s': 1, duration: 0.7, ease: OUT })
-      .from(row.firstElementChild, { opacity: 0, duration: 0.4 }, 0.1);
-    const items = row.querySelectorAll('dd span');
-    if (items.length) {
-      timeline.from(items, { opacity: 0, y: 10, duration: 0.4, stagger: 0.035, ease: OUT }, 0.15);
-    }
-  });
   const mail = $('.mail');
   gsap.from($$('.mail .m>span'), {
     yPercent: 110,

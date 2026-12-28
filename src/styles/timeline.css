@@ -15,8 +15,7 @@
   border-left: 1px solid var(--line);
   padding-left: 8px;
   font:
-    400 14px/20px 'IBM Plex Sans Condensed',
-    'IBM Plex Sans',
+    400 15px/20px 'Sofia Sans Semi Condensed Variable',
     Arial,
     sans-serif;
   color: var(--mute);
@@ -47,8 +46,7 @@
   text-decoration: none;
   white-space: nowrap;
   font:
-    500 15px/20px 'IBM Plex Sans Condensed',
-    'IBM Plex Sans',
+    500 16px/20px 'Sofia Sans Semi Condensed Variable',
     Arial,
     sans-serif;
   color: var(--ink);
@@ -122,8 +120,7 @@
   background: var(--ink);
   color: var(--bg);
   font:
-    500 14px/20px 'IBM Plex Sans Condensed',
-    'IBM Plex Sans',
+    500 15px/20px 'Sofia Sans Semi Condensed Variable',
     Arial,
     sans-serif;
   padding: 0 8px;
@@ -142,7 +139,7 @@
   justify-content: space-between;
   margin: 0 0 14px calc(var(--et) + var(--sp));
   color: var(--mute);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 20px;
   font-variant-numeric: tabular-nums;
 }
@@ -164,21 +161,19 @@
 }
 .bara > span {
   color: var(--mute);
-  font-size: 15px;
+  font-size: 16px;
   font-variant-numeric: tabular-nums;
 }
 .bara > i {
   grid-column: 1/-1;
   position: relative;
   height: 6px;
-  border-radius: 3px;
   background: var(--track);
 }
 .bara u {
   position: absolute;
   top: 0;
   bottom: 0;
-  border-radius: 3px;
   background: var(--c);
   transform-origin: 0 50%;
 }

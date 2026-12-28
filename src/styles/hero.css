@@ -46,24 +46,16 @@
   align-self: end;
 }
 .free {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   margin-bottom: 14px;
-  font-size: 15px;
+  color: var(--mute);
+  font-size: 16px;
   line-height: 20px;
-}
-.free::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--work);
 }
 h1 {
   font-size: clamp(42px, 6.5vw, 84px);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
+  font-weight: 650;
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.24em;
@@ -76,13 +68,9 @@ h1 {
   grid-area: pic;
   margin: 0;
   aspect-ratio: 4/5;
-  border-radius: 12px;
   overflow: hidden;
   background: var(--plate);
   align-self: center;
-  box-shadow:
-    0 0 0 1px var(--line),
-    0 24px 48px -20px var(--shadow);
 }
 .pic picture {
   display: contents;
@@ -121,31 +109,8 @@ h1 {
   align-items: center;
   margin-top: 24px;
 }
-.go a {
+.soc a {
   padding: 10px 0;
-}
-.go .main,
-.go .pdf {
-  text-decoration: none;
-  border-radius: 8px;
-  padding: 10px 20px;
-  transition: background-color 0.15s var(--ease);
-}
-.go .main {
-  background: var(--ink);
-  color: var(--bg);
-}
-.go .main:hover {
-  background: var(--strong);
-  color: var(--bg);
-}
-.go .pdf {
-  box-shadow: inset 0 0 0 1px var(--ink);
-  margin-left: -12px;
-}
-.go .pdf:hover {
-  background: var(--plate);
-  color: var(--ink);
 }
 .soc {
   display: flex;
@@ -153,7 +118,7 @@ h1 {
 }
 .note {
   color: var(--two);
-  font-size: 15px;
+  font-size: 16px;
   margin-top: 12px;
 }
 .note:empty {
