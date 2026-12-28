@@ -249,6 +249,7 @@ export const CV_RO: Cv = {
   contact: {
     direct: 'Direct pe email',
     profiles: 'Profiluri și CV',
+    visits: 'Statistici de vizite fără cookies, prin Umami',
   },
   viewer: {
     back: 'Înapoi la pagină',

@@ -249,6 +249,7 @@ export const CV_RU: Cv = {
   contact: {
     direct: 'Напрямую по почте',
     profiles: 'Профили и CV',
+    visits: 'Статистика посещений без cookies, через Umami',
   },
   viewer: {
     back: 'Назад на страницу',

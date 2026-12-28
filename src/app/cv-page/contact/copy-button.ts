@@ -1,4 +1,5 @@
 import { Component, DOCUMENT, inject, input, signal } from '@angular/core';
+import { Visits } from '../../core/visits';
 import { injectCv } from '../../shared/lang';
 
 @Component({
@@ -11,10 +12,12 @@ export class CopyButton {
   protected readonly actions = injectCv().actions;
   protected readonly copied = signal(false);
   private readonly document = inject(DOCUMENT);
+  private readonly visits = inject(Visits);
   private timer?: ReturnType<typeof setTimeout>;
 
   protected async copy(): Promise<void> {
     this.copied.set(await this.write());
+    if (this.copied()) this.visits.event('Email copied');
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.copied.set(false), 2200);
   }
