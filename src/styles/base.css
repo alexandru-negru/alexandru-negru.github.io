@@ -11,12 +11,11 @@
   --work: #f58549;
   --proj: #74adf7;
   --edu: #a3b8ab;
-  --g0: linear-gradient(135deg, #14202e 0%, #111413 46%, #2c1b12 100%);
+  --g0: linear-gradient(160deg, #0f1110, #1a1e1c);
   --g1: linear-gradient(135deg, #121211 0%, #20160f 55%, #43230f 100%);
   --g2: linear-gradient(135deg, #101214 0%, #111b27 55%, #143456 100%);
-  --g4: linear-gradient(135deg, #163658 0%, #141817 48%, #45240f 100%);
+  --g4: linear-gradient(160deg, #0f1110, #232826);
   --g3: linear-gradient(135deg, #101211 0%, #151e19 55%, #21382b 100%);
-  --strong: #fff;
   --accent: #ffb596;
   --work-soft: rgba(245, 133, 73, 0.38);
   --before: #7f8984;
@@ -26,14 +25,13 @@
   --field: rgba(255, 255, 255, 0.05);
   --field-focus: rgba(255, 255, 255, 0.09);
   --field-line: rgba(255, 255, 255, 0.4);
-  --shadow: rgba(0, 0, 0, 0.7);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #eef0ef;
+  --bg: #e9ebe8;
   --plate: #dde2df;
-  --bar: #f4f6f5;
+  --bar: #f1f2f0;
   --ink: #151817;
   --two: #39413d;
   --mute: #4e5752;
@@ -41,12 +39,11 @@
   --work: #bd4a0c;
   --proj: #1f62b8;
   --edu: #587061;
-  --g0: linear-gradient(135deg, #d6e3f3 0%, #eff1f0 46%, #f6dfd0 100%);
-  --g1: linear-gradient(135deg, #f1f0ee 0%, #f5e8de 55%, #f2cdb4 100%);
-  --g2: linear-gradient(135deg, #eff1f3 0%, #e0e9f4 55%, #bdd4ef 100%);
-  --g4: linear-gradient(135deg, #c2d7f0 0%, #eef0ef 48%, #f3cfb7 100%);
-  --g3: linear-gradient(135deg, #eff1ef 0%, #e3ebe6 55%, #c6d8cd 100%);
-  --strong: #000;
+  --g0: linear-gradient(160deg, #e4e7e3, #eff0ed);
+  --g1: linear-gradient(160deg, #ebeae6, #efd9ca);
+  --g2: linear-gradient(160deg, #e8ebec, #cbdbec);
+  --g4: linear-gradient(160deg, #e9ebe8, #d9ddd9);
+  --g3: linear-gradient(160deg, #e8ebe8, #ccdad1);
   --accent: #8f3607;
   --work-soft: rgba(189, 74, 12, 0.35);
   --before: #7c8681;
@@ -56,7 +53,6 @@
   --field: rgba(255, 255, 255, 0.55);
   --field-focus: rgba(255, 255, 255, 0.9);
   --field-line: rgba(0, 0, 0, 0.45);
-  --shadow: rgba(0, 0, 0, 0.35);
 }
 * {
   box-sizing: border-box;
@@ -71,7 +67,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font:
-    400 16px/24px 'IBM Plex Sans',
+    400 18px/26px 'Sofia Sans Semi Condensed Variable',
     Arial,
     sans-serif;
   overflow-x: clip;
@@ -90,7 +86,8 @@ a {
   text-decoration: none;
   transition: color 0.15s var(--ease);
 }
-[target='_blank']:not(.main, .mail, .get, .links a) {
+.soc a,
+.body a[target='_blank']:not(.mail, .links a) {
   background: linear-gradient(var(--work), var(--work)) 0 calc(100% - 8px) / 100% 2px no-repeat;
 }
 .body a[target='_blank']:not(.links a) {
@@ -115,7 +112,8 @@ a {
     background-position-x: 0;
   }
 }
-[target='_blank']:not(.main, .mail, .get, .links a):hover {
+.soc a:hover,
+.body a[target='_blank']:not(.mail, .links a):hover {
   animation: redraw 0.6s var(--ease);
 }
 a:hover {
@@ -124,7 +122,6 @@ a:hover {
 :focus-visible {
   outline: 3px solid var(--proj);
   outline-offset: 4px;
-  border-radius: 4px;
 }
 .w {
   max-width: 1176px;
@@ -173,7 +170,7 @@ button {
   color: var(--ink);
   background: none;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 6px;
   height: 44px;
   padding: 0 16px;
   cursor: pointer;
@@ -183,35 +180,50 @@ button:hover {
   background: var(--plate);
   color: var(--ink);
 }
+.main,
+.trimite,
+.get {
+  display: inline-grid;
+  place-content: center;
+  height: 44px;
+  padding: 0 18px;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  font-weight: 500;
+  transition:
+    background-color 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+.main:hover,
+.trimite:hover,
+.get:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
 .lang {
   display: flex;
   height: 44px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 8px;
 }
 .lang a,
 .lang button {
   display: grid;
   place-content: center;
-  padding: 0 12px;
-  color: var(--ink);
+  padding: 0 8px;
+  color: var(--mute);
   text-decoration: none;
   transition: background-color 0.15s var(--ease);
 }
 .lang button {
   height: auto;
   border: 0;
-  border-radius: 0;
-}
-.lang > * + * {
-  border-left: 1px solid var(--line);
 }
 .theme {
   display: grid;
   place-content: center;
   width: 44px;
   padding: 0;
+  border: 0;
 }
 nav .theme {
   margin-left: -16px;
@@ -232,10 +244,15 @@ nav .theme {
 [data-theme='light'] .theme .moon {
   display: block;
 }
-.lang a:hover,
+.lang > :hover {
+  background: none;
+  color: var(--ink);
+}
 .lang [aria-current],
 .lang [aria-pressed='true'] {
-  background: var(--plate);
+  color: var(--ink);
+  background: linear-gradient(var(--work), var(--work)) 50% calc(100% - 7px) / calc(100% - 16px) 2px
+    no-repeat;
 }
 .lang > :focus-visible {
   outline-offset: -3px;

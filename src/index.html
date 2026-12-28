@@ -15,7 +15,7 @@
         } catch {}
         theme ||= matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         document.documentElement.dataset.theme = theme;
-        if (theme === 'light') document.querySelector('meta[name=theme-color]').content = '#eef0ef';
+        if (theme === 'light') document.querySelector('meta[name=theme-color]').content = '#e9ebe8';
       })();
       // Hide the top of the page until the intro starts; show it anyway if the scripts fail to load
       if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {

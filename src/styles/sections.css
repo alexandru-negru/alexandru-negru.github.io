@@ -24,7 +24,8 @@ h2 {
   height: 1em;
   overflow: clip;
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.06em;
+  margin-left: -0.05em;
   color: var(--c, var(--work));
   font-variant-numeric: tabular-nums;
 }
@@ -41,7 +42,7 @@ h2 {
   font-weight: 500;
 }
 h3 {
-  font-size: 21px;
+  font-size: 23px;
   line-height: 28px;
 }
 
@@ -116,7 +117,7 @@ body {
 }
 time {
   color: var(--mute);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 28px;
   font-variant-numeric: tabular-nums;
 }
@@ -150,26 +151,25 @@ li::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 11px;
+  top: 12px;
   width: 10px;
   height: 2px;
   background: var(--mute);
 }
 .tech {
   color: var(--mute);
-  font-size: 15px;
+  font-size: 16px;
 }
 figure {
   margin: 0;
 }
 .oracle {
   background: var(--plate);
-  border-radius: 8px;
   padding: 16px 20px 20px;
   box-shadow: inset 0 0 0 1px var(--line);
 }
 .oracle figcaption {
-  font-size: 15px;
+  font-size: 16px;
   margin-bottom: 12px;
 }
 .row {
@@ -177,7 +177,7 @@ figure {
   grid-template-columns: 64px minmax(0, 1fr);
   gap: 12px;
   align-items: center;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--two);
   margin-top: 8px;
 }
@@ -189,7 +189,6 @@ figure {
   position: absolute;
   inset: 0 auto 0 0;
   transform-origin: 0 50%;
-  border-radius: 2px;
   text-decoration: none;
 }
 .track span {

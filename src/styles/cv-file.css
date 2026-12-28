@@ -31,19 +31,6 @@ app-cv-file iframe {
   width: 100%;
   height: 100%;
   border: 1px solid var(--line);
-  border-radius: 8px;
-}
-.get {
-  display: inline-block;
-  padding: 10px 20px;
-  border-radius: 8px;
-  background: var(--ink);
-  color: var(--bg);
-  text-decoration: none;
-}
-.get:hover {
-  background: var(--strong);
-  color: var(--bg);
 }
 app-cv-file main .get {
   margin-top: 20px;

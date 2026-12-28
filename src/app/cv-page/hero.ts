@@ -33,8 +33,8 @@ import { PATHS, SITE } from '../site';
         <a class="main" [href]="'mailto:' + site.email" target="_blank" rel="noopener">{{
           cv.actions.email
         }}</a>
-        <a class="pdf" [routerLink]="cvPath">{{ cv.actions.view }}</a>
         <span class="soc">
+          <a [routerLink]="cvPath">{{ cv.actions.view }}</a>
           <a [href]="site.linkedin" target="_blank" rel="noopener me">LinkedIn</a>
           <a [href]="site.github" target="_blank" rel="noopener me">GitHub</a>
         </span>
