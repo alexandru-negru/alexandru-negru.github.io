@@ -2,48 +2,13 @@ footer {
   --c: var(--ink);
   padding-top: clamp(80px, 10vw, 136px);
 }
-.ceas {
-  display: flex;
+.invite {
   margin-top: 20px;
-  font-size: clamp(56px, 7.4vw, 96px);
-  line-height: 1;
-  height: 1em;
-  overflow: clip;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.1;
   font-weight: 500;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-.ceas i {
-  display: block;
-  font-style: normal;
-  transition: transform 0.8s var(--ease);
-}
-.ceas b {
-  display: block;
-  height: 1em;
-  font-weight: 500;
-}
-.ceas em {
-  font-style: normal;
-  transform: translateY(-0.06em);
-  animation: clipire 1s linear infinite;
-}
-@keyframes clipire {
-  0%,
-  50% {
-    opacity: 1;
-  }
-  60%,
-  90% {
-    opacity: 0.15;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-.ceas + p {
-  color: var(--mute);
-  margin-top: 10px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 form {
   display: grid;

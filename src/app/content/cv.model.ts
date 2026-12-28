@@ -47,7 +47,7 @@ export interface Cv {
   contact: {
     direct: string;
     profiles: string;
-    localTime: string;
+    invite: string;
   };
   viewer: Record<'back' | 'noViewer' | 'open', string>;
   form: Record<

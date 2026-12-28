@@ -247,7 +247,7 @@ export const CV_EN: Cv = {
   contact: {
     direct: 'By email',
     profiles: 'Profiles and CV',
-    localTime: 'Local time in Chișinău, Moldova',
+    invite: "Let's work together",
   },
   viewer: {
     back: 'Back to the page',

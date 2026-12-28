@@ -247,7 +247,7 @@ export const CV_RO: Cv = {
   contact: {
     direct: 'Direct pe email',
     profiles: 'Profiluri și CV',
-    localTime: 'Ora la Chișinău, Moldova',
+    invite: 'Hai să lucrăm împreună',
   },
   viewer: {
     back: 'Înapoi la pagină',
