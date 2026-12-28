@@ -4,7 +4,6 @@ import { CVS } from '../content/cv';
 import { Lang } from '../content/cv.model';
 import { PATHS, SITE } from '../site';
 
-/** Titlul, descrierea, adresele alternative și datele structurate ale fiecărei limbi. */
 @Injectable({ providedIn: 'root' })
 export class Seo {
   private readonly document = inject(DOCUMENT);

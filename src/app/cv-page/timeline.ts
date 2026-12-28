@@ -4,7 +4,6 @@ import { Jump } from '../shared/jump';
 import { injectCv } from '../shared/lang';
 import { FROM, LANES, Run, THESIS } from './timeline-data';
 
-/** Axa 2017 – prezent. Pe ecrane înguste devine câte un rând pentru fiecare perioadă. */
 @Component({
   selector: 'app-timeline',
   imports: [Jump],
@@ -33,12 +32,11 @@ export class Timeline {
     };
   });
 
-  /** Poziția pe axa mare, în procente */
   protected wide(year: number): number {
     return ((year - FROM) / (this.to - FROM)) * 100;
   }
 
-  /** Poziția pe barele de telefon, care se termină în prezent */
+  /** The phone bars end at the present, not at the end of the year */
   private narrow(year: number): number {
     return ((year - FROM) / (this.now - FROM)) * 100;
   }

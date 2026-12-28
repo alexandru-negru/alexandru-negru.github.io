@@ -2,7 +2,7 @@ import { DOCUMENT, Directive, computed, inject, input } from '@angular/core';
 import { PATHS } from '../site';
 import { LANG } from './lang';
 
-/** Legătură către o secțiune din pagină. Fără țintă, duce la începutul paginii. */
+/** In-page link. Without a target it goes to the top of the page. */
 @Directive({
   selector: 'a[jump]',
   host: { '[attr.href]': 'href()', '(click)': 'go($event)' },

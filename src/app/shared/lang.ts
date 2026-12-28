@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CVS } from '../content/cv';
 import { Cv, Lang } from '../content/cv.model';
 
-/** Limba paginii, luată din rută. Furnizată de CvPage pentru toate componentele ei. */
+/** Page language, read from the route and provided by CvPage to all its components. */
 export const LANG = new InjectionToken<Lang>('LANG');
 
 export const provideLang = () => ({

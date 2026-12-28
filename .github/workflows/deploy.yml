@@ -1,4 +1,4 @@
-name: Publicare pe GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      # aceeași versiune ca packageManager din package.json
+      # keep in sync with packageManager in package.json
       - run: npm install -g npm@11.5.2
       - run: npm ci
       - run: npm test -- --watch=false

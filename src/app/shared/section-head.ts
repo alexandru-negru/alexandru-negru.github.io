@@ -1,6 +1,5 @@
 import { Component, input } from '@angular/core';
 
-/** Titlul unei secțiuni, cu anul care se rotește în timpul citirii. */
 @Component({
   selector: 'app-section-head',
   host: { class: 'side' },

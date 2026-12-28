@@ -2,8 +2,8 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { NavigationStart, Router } from '@angular/router';
 
 /**
- * Pornește animațiile paginii. GSAP se încarcă doar în browser și doar
- * dacă vizitatorul nu a cerut mișcare redusă.
+ * Loads GSAP on demand, only in the browser and only if the visitor
+ * has not asked for reduced motion.
  */
 @Injectable({ providedIn: 'root' })
 export class PageMotion {
@@ -20,7 +20,7 @@ export class PageMotion {
   }
 
   async start(host: HTMLElement, nowLabel: string): Promise<void> {
-    // La schimbarea limbii pagina rămâne unde era
+    // Keep the scroll position across a language switch
     if (this.scroll) scrollTo({ top: this.scroll, behavior: 'instant' });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const run = ++this.run;
@@ -29,7 +29,7 @@ export class PageMotion {
         import('./animate-page'),
         this.intro ? this.fonts() : undefined,
       ]);
-      if (run !== this.run) return; // între timp s-a schimbat limba
+      if (run !== this.run) return; // the language changed while loading
       this.cleanup = animatePage(host, nowLabel, this.intro);
       this.intro = false;
     } finally {
@@ -43,7 +43,7 @@ export class PageMotion {
     this.cleanup = undefined;
   }
 
-  /** Literele se animă după ce fontul e gata, dar nu se așteaptă mai mult de 1,2 secunde. */
+  /** Letters are animated once the font is ready, waiting 1.2 seconds at most. */
   private fonts(): Promise<unknown> {
     const load = (weight: number) =>
       this.document.fonts.load(`${weight} 16px "IBM Plex Sans"`, 'aș');

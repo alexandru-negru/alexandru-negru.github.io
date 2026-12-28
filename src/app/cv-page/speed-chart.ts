@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { injectCv } from '../shared/lang';
 
-/** Timpul de execuție înainte și după optimizare: de 2 ori (bara deschisă) până la 5 ori mai mic (bara plină). */
+/** The result is a range: 2 times faster (light bar) up to 5 times faster (solid bar). */
 @Component({
   selector: 'figure[app-speed-chart]',
   template: `

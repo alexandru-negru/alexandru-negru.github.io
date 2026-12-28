@@ -5,7 +5,7 @@ export interface Message {
   name: string;
   email: string;
   message: string;
-  /** Câmp ascuns, completat doar de roboți */
+  /** Honeypot: hidden field that only bots fill in */
   trap: string;
 }
 
@@ -17,7 +17,7 @@ export function mailtoLink(message: Message, subject: string): string {
   return `mailto:${SITE.email}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
 
-/** Mesajul în lucru rămâne aici, ca să nu se piardă la schimbarea limbii. */
+/** Holds the draft so it survives a language switch. */
 @Injectable({ providedIn: 'root' })
 export class Messages {
   readonly draft = signal<Message>(EMPTY);

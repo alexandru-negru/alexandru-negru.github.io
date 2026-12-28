@@ -5,7 +5,7 @@ export const FROM = 2017;
 export interface Run {
   id: RunId;
   start: number;
-  /** null înseamnă prezent */
+  /** null means present */
   end: number | null;
   target: string;
 }
@@ -16,7 +16,7 @@ export interface Lane {
   dots: number[];
 }
 
-/** Perioadele, în ani: 2023.83 = noiembrie 2023. */
+/** Dates are decimal years: 2023.83 = November 2023. */
 export const LANES: Lane[] = [
   {
     id: 'work',
@@ -44,5 +44,5 @@ export const LANES: Lane[] = [
   },
 ];
 
-/** Licența a fost despre SkillMap: linia punctată dintre studii și proiecte. */
+/** The thesis was about SkillMap: draws the dotted link between studies and projects. */
 export const THESIS = 2025.5;

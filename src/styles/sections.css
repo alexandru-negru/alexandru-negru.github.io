@@ -48,7 +48,6 @@ h3 {
 body {
   --c: var(--work);
 }
-/* Fiecare intrare isi are nodul si bucata ei de fir */
 .wire article {
   position: relative;
   padding: 0 0 56px 44px;

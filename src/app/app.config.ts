@@ -9,7 +9,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideClientHydration(),
-    // GitHub Pages servește /en/index.html la adresa /en/
+    // GitHub Pages serves /en/index.html at /en/
     { provide: LocationStrategy, useClass: TrailingSlashPathLocationStrategy },
   ],
 };

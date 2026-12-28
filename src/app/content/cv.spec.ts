@@ -1,6 +1,5 @@
 import { CVS } from './cv';
 
-/** Structura unui obiect, fără texte: aceleași chei și același număr de elemente. */
 const shape = (value: unknown): unknown =>
   Array.isArray(value)
     ? value.map(shape)

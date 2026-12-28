@@ -1,6 +1,5 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal } from '@angular/core';
 
-/** Ora din Chișinău. Cifrele se rotesc la valoarea corectă când ceasul ajunge pe ecran. */
 @Component({
   selector: 'div[app-clock]',
   host: { '[attr.aria-label]': 'time()' },
