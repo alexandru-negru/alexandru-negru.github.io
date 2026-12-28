@@ -16,7 +16,9 @@ describe('Seo', () => {
     expect(document.documentElement.lang).toBe('en');
     expect(canonical()).toBe('https://alexandru-negru.github.io/en/');
     expect(document.title).toContain('.NET and Angular');
-    expect(document.querySelectorAll('link[rel=alternate]').length).toBe(3);
+    expect(document.querySelectorAll('link[rel=alternate]').length).toBe(4);
+    expect(document.querySelectorAll('meta[property="og:locale"]').length).toBe(1);
+    expect(document.querySelectorAll('meta[property="og:locale:alternate"]').length).toBe(2);
     expect(document.querySelectorAll('meta[name=description]').length).toBe(1);
 
     const data = document.querySelectorAll('script[type="application/ld+json"]');

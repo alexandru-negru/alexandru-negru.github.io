@@ -8,11 +8,11 @@ const shape = (value: unknown): unknown =>
       : typeof value;
 
 describe('CV content', () => {
-  it('has the same structure in Romanian and English', () => {
+  it.each(['en', 'ru'] as const)('has the same structure in Romanian and %s', (lang) => {
     const { skills: roSkills, languages: roLangs, ...ro } = CVS.ro;
-    const { skills: enSkills, languages: enLangs, ...en } = CVS.en;
-    expect(shape(en)).toEqual(shape(ro));
-    expect(enSkills.length).toBe(roSkills.length);
-    expect(enLangs.length).toBe(roLangs.length);
+    const { skills, languages, ...cv } = CVS[lang];
+    expect(shape(cv)).toEqual(shape(ro));
+    expect(skills.length).toBe(roSkills.length);
+    expect(languages.length).toBe(roLangs.length);
   });
 });

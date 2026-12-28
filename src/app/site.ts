@@ -17,6 +17,12 @@ export const CONTACT_FORM = {
   key: '20a853bd-5dfd-454b-85ff-43f26c197945',
 };
 
-export const PATHS: Record<Lang, string> = { ro: '/', en: '/en/' };
+export const PATHS: Record<Lang, string> = { ro: '/', en: '/en/', ru: '/ru/' };
+
+export const LANGS: { code: Lang; name: string; locale: string }[] = [
+  { code: 'ro', name: 'Română', locale: 'ro_RO' },
+  { code: 'en', name: 'English', locale: 'en_US' },
+  { code: 'ru', name: 'Русский', locale: 'ru_RU' },
+];
 
 export const cvFile = (lang: string) => `cv/CV_Negru_Alexandru_${lang.toUpperCase()}.pdf`;

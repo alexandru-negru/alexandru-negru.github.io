@@ -2,7 +2,7 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { CVS } from '../content/cv';
 import { Lang } from '../content/cv.model';
-import { PATHS, SITE } from '../site';
+import { LANGS, PATHS, SITE } from '../site';
 
 @Injectable({ providedIn: 'root' })
 export class Seo {
@@ -31,19 +31,21 @@ export class Seo {
       'image:type': 'image/jpeg',
       'image:alt': `${SITE.name}, ${CVS[lang].role}`,
       site_name: SITE.name,
-      locale: lang === 'ro' ? 'ro_RO' : 'en_US',
-      'locale:alternate': lang === 'ro' ? 'en_US' : 'ro_RO',
     };
     for (const [key, content] of Object.entries(og)) {
       this.meta.updateTag({ property: 'og:' + key, content });
     }
 
+    this.document.querySelectorAll('meta[property^="og:locale"]').forEach((tag) => tag.remove());
+    for (const { code, locale } of LANGS) {
+      const property = code === lang ? 'og:locale' : 'og:locale:alternate';
+      this.meta.addTag({ property, content: locale }, true);
+    }
     this.meta.updateTag({ property: 'profile:first_name', content: 'Alexandru' });
     this.meta.updateTag({ property: 'profile:last_name', content: 'Negru' });
 
     this.link('canonical', '', url);
-    this.link('alternate', 'ro', SITE.url + PATHS.ro);
-    this.link('alternate', 'en', SITE.url + PATHS.en);
+    for (const { code } of LANGS) this.link('alternate', code, SITE.url + PATHS[code]);
     this.link('alternate', 'x-default', SITE.url + PATHS.ro);
     this.structuredData(lang, url);
   }
@@ -68,7 +70,7 @@ export class Seo {
       name: SITE.name,
       givenName: 'Alexandru',
       familyName: 'Negru',
-      alternateName: 'Negru Alexandru',
+      alternateName: ['Negru Alexandru', 'Александру Негру'],
       jobTitle: cv.role,
       description: cv.profile,
       url: SITE.url + '/',
@@ -88,7 +90,7 @@ export class Seo {
       '@id': SITE.url + '/#website',
       name: SITE.name,
       url: SITE.url + '/',
-      inLanguage: ['ro', 'en'],
+      inLanguage: LANGS.map(({ code }) => code),
       publisher: { '@id': person['@id'] },
     };
     const page = {

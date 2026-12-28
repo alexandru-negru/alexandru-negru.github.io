@@ -112,10 +112,10 @@ nav .w {
   height: 64px;
   position: relative;
 }
-nav a:not(.lang) {
+nav a[jump] {
   padding: 10px 0;
 }
-nav a:first-child {
+nav a[jump]:first-child {
   margin-left: auto;
 }
 nav u {
@@ -128,8 +128,7 @@ nav u {
   transform-origin: 0 0;
   transform: scaleX(0);
 }
-button,
-.lang {
+button {
   font: inherit;
   color: var(--ink);
   background: none;
@@ -140,18 +139,34 @@ button,
   cursor: pointer;
   transition: background-color 0.15s var(--ease);
 }
-button:hover,
-.lang:hover {
+button:hover {
   background: var(--plate);
   color: var(--ink);
 }
 .lang {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
 }
-.lang abbr {
-  display: none;
+.lang a {
+  display: grid;
+  place-content: center;
+  padding: 0 12px;
+  color: var(--ink);
   text-decoration: none;
+  transition: background-color 0.15s var(--ease);
+}
+.lang a + a {
+  border-left: 1px solid var(--line);
+}
+.lang a:hover,
+.lang [aria-current] {
+  background: var(--plate);
+}
+.lang a:focus-visible {
+  outline-offset: -3px;
 }
 
 [tabindex='-1']:focus {

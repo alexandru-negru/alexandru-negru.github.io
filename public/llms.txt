@@ -2,7 +2,7 @@
 
 > Full Stack Developer in Chișinău, Moldova, working in IT since 2021. Specialized in .NET, Angular and PostgreSQL, with experience in CRM systems, business workflows, integration with external systems and AI solutions.
 
-This website is the online CV of Alexandru Negru (also written Negru Alexandru), in Romanian and English.
+This website is the online CV of Alexandru Negru (also written Negru Alexandru), in Romanian, English and Russian.
 
 ## Experience
 
@@ -31,6 +31,7 @@ This website is the online CV of Alexandru Negru (also written Negru Alexandru),
 
 - [CV in English](https://alexandru-negru.github.io/en/)
 - [CV in Romanian](https://alexandru-negru.github.io/)
+- [CV in Russian](https://alexandru-negru.github.io/ru/)
 - [CV in English, PDF](https://alexandru-negru.github.io/cv/CV_Negru_Alexandru_EN.pdf)
 - [CV in Romanian, PDF](https://alexandru-negru.github.io/cv/CV_Negru_Alexandru_RO.pdf)
 
