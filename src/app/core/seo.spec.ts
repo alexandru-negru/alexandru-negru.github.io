@@ -10,11 +10,11 @@ describe('Seo', () => {
 
     seo.apply('ro');
     expect(document.documentElement.lang).toBe('ro');
-    expect(canonical()).toBe('https://alexandrunegru54.github.io/');
+    expect(canonical()).toBe('https://alexandru-negru.github.io/');
 
     seo.apply('en');
     expect(document.documentElement.lang).toBe('en');
-    expect(canonical()).toBe('https://alexandrunegru54.github.io/en/');
+    expect(canonical()).toBe('https://alexandru-negru.github.io/en/');
     expect(document.title).toContain('.NET and Angular');
     expect(document.querySelectorAll('link[rel=alternate]').length).toBe(3);
     expect(document.querySelectorAll('meta[name=description]').length).toBe(1);
