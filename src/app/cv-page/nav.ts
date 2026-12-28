@@ -38,7 +38,8 @@ export class Nav {
   protected readonly stuck = signal(false);
 
   constructor() {
-    afterNextRender(() => this.update());
+    // Wait a frame: after a language switch the scroll position is restored without a scroll event
+    afterNextRender(() => requestAnimationFrame(() => this.update()));
   }
 
   protected update(): void {
