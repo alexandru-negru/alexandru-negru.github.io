@@ -27,7 +27,7 @@ export const CV_RO: Cv = {
     skills: 'Competențe tehnice',
     education: 'Educație',
     languages: 'Limbi',
-    contact: 'Contact',
+    contact: 'Hai să lucrăm împreună',
   },
   jobs: [
     {
@@ -248,7 +248,6 @@ export const CV_RO: Cv = {
   contact: {
     direct: 'Direct pe email',
     profiles: 'Profiluri și CV',
-    invite: 'Hai să lucrăm împreună',
   },
   viewer: {
     back: 'Înapoi la pagină',

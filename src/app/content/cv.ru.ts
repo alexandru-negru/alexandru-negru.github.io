@@ -27,7 +27,7 @@ export const CV_RU: Cv = {
     skills: 'Технические навыки',
     education: 'Образование',
     languages: 'Языки',
-    contact: 'Контакты',
+    contact: 'Давайте работать вместе',
   },
   jobs: [
     {
@@ -248,7 +248,6 @@ export const CV_RU: Cv = {
   contact: {
     direct: 'Напрямую по почте',
     profiles: 'Профили и CV',
-    invite: 'Давайте работать вместе',
   },
   viewer: {
     back: 'Назад на страницу',
