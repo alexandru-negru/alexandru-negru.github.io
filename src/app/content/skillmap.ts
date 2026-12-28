@@ -56,6 +56,10 @@ export const SKILLMAP: Record<Lang, ProjectPage> = {
           text: 'Serverul respingea lecțiile video de dimensiuni mari. Am configurat încărcarea pentru fișiere de până la 4 GB.',
         },
         {
+          title: 'Videoclipuri protejate',
+          text: 'Lecțiile video puteau fi deschise prin link direct. Acum sunt păstrate într-un spațiu privat și ajung doar la instructor și la studenții înscriși.',
+        },
+        {
           title: 'Reorganizarea cursului',
           text: 'Secțiunile și lecțiile pot fi mutate, redenumite sau șterse în orice moment, iar ordinea lor rămâne corectă.',
         },
@@ -126,6 +130,10 @@ export const SKILLMAP: Record<Lang, ProjectPage> = {
           text: 'The server rejected large video lessons. I configured uploads for files of up to 4 GB.',
         },
         {
+          title: 'Protected videos',
+          text: 'Video lessons could be opened through a direct link. They are now kept in private storage and reach only the instructor and enrolled students.',
+        },
+        {
           title: 'Reorganizing a course',
           text: 'Sections and lessons can be moved, renamed or deleted at any time, and their order stays correct.',
         },
@@ -194,6 +202,10 @@ export const SKILLMAP: Record<Lang, ProjectPage> = {
         {
           title: 'Большие видео',
           text: 'Сервер отклонял видеоуроки большого размера. Загрузка настроена для файлов до 4 ГБ.',
+        },
+        {
+          title: 'Защищённые видео',
+          text: 'Видеоуроки можно было открыть по прямой ссылке. Теперь они хранятся в закрытом каталоге и доступны только преподавателю и записанным студентам.',
         },
         {
           title: 'Изменение структуры курса',
