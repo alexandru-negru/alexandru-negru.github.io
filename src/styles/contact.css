@@ -2,8 +2,7 @@ footer {
   --c: var(--ink);
   padding-top: clamp(80px, 10vw, 136px);
 }
-.invite {
-  margin-top: 20px;
+footer h2 {
   font-size: clamp(32px, 3.6vw, 48px);
   line-height: 1.1;
   font-weight: 500;
