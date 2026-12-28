@@ -7,10 +7,13 @@ import { PATHS, SITE } from '../site';
   selector: 'header[app-hero]',
   imports: [RouterLink],
   template: `
-    <h1>
-      <span class="m" data-split><span>Alexandru</span></span
-      >&ngsp;<span class="m" data-split><span>Negru</span></span>
-    </h1>
+    <div class="name">
+      <p class="free">{{ cv.availability }}</p>
+      <h1>
+        <span class="m" data-split><span>Alexandru</span></span
+        >&ngsp;<span class="m" data-split><span>Negru</span></span>
+      </h1>
+    </div>
     <figure class="pic">
       <picture>
         <source media="(max-width:860px)" srcset="poza-mica.jpg" width="480" height="600" />

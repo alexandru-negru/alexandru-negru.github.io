@@ -53,7 +53,7 @@ a {
 [target='_blank']:not(.main, .mail, .get, .links a) {
   background: linear-gradient(var(--work), var(--work)) 0 calc(100% - 8px) / 100% 2px no-repeat;
 }
-.body a[target='_blank'] {
+.body a[target='_blank']:not(.links a) {
   padding-bottom: 4px;
   background-position: 0 100%;
 }

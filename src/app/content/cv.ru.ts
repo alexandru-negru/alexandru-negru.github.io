@@ -8,6 +8,7 @@ export const CV_RU: Cv = {
   },
   cvLang: 'en',
   role: 'Full Stack Developer',
+  availability: 'Беру новые проекты',
   tagline:
     'Разрабатываю приложения на .NET и Angular и связываю их с системами, которые уже работают в компании',
   profile:

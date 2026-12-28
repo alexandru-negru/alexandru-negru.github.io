@@ -114,7 +114,7 @@ function heroIntro($$: QueryAll): void {
     },
   );
   gsap.from(picture, { '--z': 1.18, duration: 1.7, delay: 0.15, ease: OUT });
-  gsap.from($$('.say,.say+p,.go'), {
+  gsap.from($$('.free,.say,.say+p,.go'), {
     opacity: 0,
     y: 14,
     duration: 0.7,

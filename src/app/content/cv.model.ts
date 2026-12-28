@@ -26,6 +26,7 @@ export interface Cv {
   /** PDF shown first on the CV page */
   cvLang: 'ro' | 'en';
   role: string;
+  availability: string;
   tagline: string;
   profile: string;
   aiProfile: string;

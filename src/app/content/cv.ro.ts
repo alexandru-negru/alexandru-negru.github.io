@@ -8,6 +8,7 @@ export const CV_RO: Cv = {
   },
   cvLang: 'ro',
   role: 'Full Stack Developer',
+  availability: 'Accept proiecte noi',
   tagline:
     'Dezvolt aplicații .NET și Angular și le leg de sistemele pe care o companie le folosește deja',
   profile:
