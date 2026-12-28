@@ -37,6 +37,6 @@ This website is the online CV of Alexandru Negru (also written Negru Alexandru),
 
 ## Contact
 
-- [LinkedIn](https://www.linkedin.com/in/alexandru-negru-6431b5209)
+- [LinkedIn](https://www.linkedin.com/in/negru-alexandru-6431b5209)
 - [GitHub](https://github.com/alexandru-negru)
 - [Contact form](https://alexandru-negru.github.io/en/#contact)
