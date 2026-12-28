@@ -1,0 +1,89 @@
+<nav>
+  <div class="w">
+    <a class="back" [routerLink]="home">{{ cv.viewer.back }}</a>
+    <div class="lang">
+      @for (option of langs; track option.code) {
+        <a
+          [routerLink]="option.path"
+          [attr.hreflang]="option.code"
+          [attr.lang]="option.code"
+          [attr.aria-label]="option.name"
+          [attr.aria-current]="option.code === lang ? 'page' : null"
+          >{{ option.code.toUpperCase() }}</a
+        >
+      }
+    </div>
+    <button app-theme></button>
+  </div>
+</nav>
+<main class="w">
+  <header class="split">
+    <div>
+      <h1>SkillMap</h1>
+      <p class="say">{{ page.lead }}</p>
+      <p class="soc">
+        <a [href]="source" target="_blank" rel="noopener">{{ cv.actions.source }}</a>
+      </p>
+    </div>
+    <dl>
+      @for (fact of page.facts; track fact.term) {
+        <div>
+          <dt>{{ fact.term }}</dt>
+          <dd>{{ fact.text }}</dd>
+        </div>
+      }
+    </dl>
+  </header>
+  <section class="split">
+    <h2>{{ page.goal.title }}</h2>
+    <div class="text">
+      <p>{{ page.goal.text }}</p>
+      <p>{{ page.goal.more }}</p>
+    </div>
+  </section>
+  <section>
+    <h2>{{ page.flow.title }}</h2>
+    <p class="intro">{{ page.flow.intro }}</p>
+    <ol class="flow">
+      @for (step of page.flow.steps; track step.title) {
+        <li>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+  <section class="split">
+    <h2>{{ page.problems.title }}</h2>
+    <dl>
+      @for (item of page.problems.items; track item.title) {
+        <div>
+          <dt>{{ item.title }}</dt>
+          <dd>{{ item.text }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+  <section class="split">
+    <h2>{{ page.optimizations.title }}</h2>
+    <div>
+      <p class="intro">{{ page.optimizations.intro }}</p>
+      <dl>
+        @for (item of page.optimizations.items; track item.title) {
+          <div>
+            <dt>{{ item.title }}</dt>
+            <dd>{{ item.text }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </section>
+  <section class="split">
+    <h2>{{ page.next.title }}</h2>
+    <p class="text">{{ page.next.text }}</p>
+  </section>
+  <p class="end">
+    <a class="main" [href]="email" target="_blank" rel="noopener">{{ cv.actions.email }}</a>
+    <a [routerLink]="home">{{ cv.viewer.back }}</a>
+  </p>
+</main>

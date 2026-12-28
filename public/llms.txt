@@ -29,6 +29,7 @@ This website is the online CV of Alexandru Negru (also written Negru Alexandru),
 
 ## Pages
 
+- [About the SkillMap project](https://alexandru-negru.github.io/en/skillmap/)
 - [CV in English](https://alexandru-negru.github.io/en/)
 - [CV in Romanian](https://alexandru-negru.github.io/)
 - [CV in Russian](https://alexandru-negru.github.io/ru/)

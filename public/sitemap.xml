@@ -21,4 +21,25 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://alexandru-negru.github.io/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandru-negru.github.io/"/>
   </url>
+  <url>
+    <loc>https://alexandru-negru.github.io/skillmap/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://alexandru-negru.github.io/skillmap/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexandru-negru.github.io/en/skillmap/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://alexandru-negru.github.io/ru/skillmap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandru-negru.github.io/skillmap/"/>
+  </url>
+  <url>
+    <loc>https://alexandru-negru.github.io/en/skillmap/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://alexandru-negru.github.io/skillmap/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexandru-negru.github.io/en/skillmap/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://alexandru-negru.github.io/ru/skillmap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandru-negru.github.io/skillmap/"/>
+  </url>
+  <url>
+    <loc>https://alexandru-negru.github.io/ru/skillmap/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://alexandru-negru.github.io/skillmap/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexandru-negru.github.io/en/skillmap/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://alexandru-negru.github.io/ru/skillmap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexandru-negru.github.io/skillmap/"/>
+  </url>
 </urlset>
