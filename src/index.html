@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#101211" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <script>
-      // Ascunde începutul paginii până pornește animația de intrare; dacă scripturile nu se încarcă, îl arată oricum
+      // Hide the top of the page until the intro starts; show it anyway if the scripts fail to load
       if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
         document.documentElement.classList.add('intro-wait');
         setTimeout(() => document.documentElement.classList.remove('intro-wait'), 3000);

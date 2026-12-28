@@ -2,7 +2,7 @@ import { InjectionToken, TransferState, inject, makeStateKey } from '@angular/co
 
 const KEY = makeStateKey<number>('now');
 
-/** Momentul prezent, în ani (2026.5 = mijlocul lui 2026). Fixat la build, ca pagina din browser să coincidă cu HTML-ul generat. */
+/** Now as a decimal year (2026.5 = mid 2026), fixed at build time so hydration matches the prerendered HTML. */
 export const NOW = new InjectionToken<number>('NOW', {
   providedIn: 'root',
   factory: () => {

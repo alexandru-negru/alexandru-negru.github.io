@@ -9,8 +9,8 @@ export const SITE = {
 };
 
 /**
- * Serviciul care primește mesajele din formular.
- * Cu `url` gol se deschide aplicația de email a vizitatorului, cu mesajul completat.
+ * Form service that receives the messages.
+ * With an empty `url`, the visitor's mail app opens with the message filled in.
  */
 export const CONTACT_FORM = { url: '', key: '' };
 

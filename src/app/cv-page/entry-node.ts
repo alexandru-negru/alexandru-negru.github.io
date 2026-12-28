@@ -4,7 +4,6 @@ import { NOW } from '../core/build-year';
 import { injectCv } from '../shared/lang';
 import { SpeedChart } from './speed-chart';
 
-/** Un loc de muncă, un proiect sau o instituție de studii. */
 @Component({
   selector: 'article[app-entry]',
   imports: [SpeedChart],

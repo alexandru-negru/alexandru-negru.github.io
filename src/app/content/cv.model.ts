@@ -3,9 +3,8 @@ export type LaneId = 'work' | 'proj' | 'edu';
 export type RunId = 'dev' | 'mt' | 'sk' | 'ws' | 'uni' | 'col';
 
 export interface Entry {
-  /** Ancora la care duce axa timpului */
   id?: string;
-  /** Anii parcurși în timpul citirii; null înseamnă anul curent */
+  /** Years rolled through while reading; null means the current year */
   years: (number | null)[];
   title: string;
   period: string[];

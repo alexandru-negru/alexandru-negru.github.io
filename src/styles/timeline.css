@@ -1,4 +1,3 @@
-/* Axa 2017 - prezent */
 .axis {
   position: relative;
   padding-top: 36px;
@@ -129,7 +128,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Pe ecran ingust: cate un rand pentru fiecare, cu bara lui pe aceeasi scara 2017 - prezent */
+/* Narrow screens: one row per period instead of the axis */
 .scurt {
   display: none;
   --et: 76px;

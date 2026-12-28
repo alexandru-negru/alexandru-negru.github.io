@@ -1,6 +1,5 @@
 import { gsap } from 'gsap';
 
-/** Axa timpului: trecerea anilor la intrare și, cu mouse-ul, ce se întâmpla în fiecare an. */
 export function timelineAxis(host: HTMLElement, nowLabel: string) {
   const axis = host.querySelector<HTMLElement>('.axis')!;
   const box = axis.querySelector<HTMLElement>('.years')!;

@@ -24,7 +24,7 @@ export class CopyButton {
       await navigator.clipboard.writeText(this.text());
       return true;
     } catch {
-      // Fără acces la clipboard: copiere dintr-un câmp ascuns
+      // Clipboard API unavailable or blocked
       const focused = this.document.activeElement as HTMLElement | null;
       const field = this.document.createElement('textarea');
       field.className = 'gol';

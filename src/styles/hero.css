@@ -1,4 +1,4 @@
-/* Fondul: albastru spre portocaliu, apoi culoarea sectiunii pe care o citesti */
+/* Page background: one gradient layer per section */
 #fond,
 #fond i {
   position: fixed;
@@ -143,7 +143,7 @@ h1 {
   display: none;
 }
 
-/* Până pornește animația de intrare */
+/* Set in index.html, removed when the intro starts */
 .intro-wait .top,
 .intro-wait .axis {
   visibility: hidden;

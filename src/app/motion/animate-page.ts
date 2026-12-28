@@ -9,7 +9,7 @@ type QueryAll = (selector: string) => HTMLElement[];
 
 const OUT = 'power3.out';
 
-/** Animă pagina și întoarce funcția care oprește totul. `intro` = prima încărcare, nu schimbarea limbii. */
+/** Returns a cleanup function. `intro` is true on first load and false after a language switch. */
 export function animatePage(host: HTMLElement, nowLabel: string, intro: boolean): () => void {
   document.documentElement.classList.add('move');
   const $: Query = <T extends HTMLElement>(selector: string) => host.querySelector<T>(selector)!;
@@ -35,7 +35,6 @@ export function animatePage(host: HTMLElement, nowLabel: string, intro: boolean)
     rollingYears($$);
     wires($$);
     phoneBars($$);
-    // poza rămâne puțin în urmă la derulare
     gsap.fromTo(
       $('.pic img'),
       { '--y': '0%' },
@@ -48,7 +47,6 @@ export function animatePage(host: HTMLElement, nowLabel: string, intro: boolean)
     sections($, $$);
   });
 
-  // Pragurile se recalculează o singură dată, după ce lățimea ferestrei s-a așezat
   let width = innerWidth;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const onResize = () => {
@@ -68,7 +66,7 @@ export function animatePage(host: HTMLElement, nowLabel: string, intro: boolean)
   };
 }
 
-/** Textul rămâne întreg în HTML pentru motoarele de căutare; literele se separă abia aici. */
+/** The HTML keeps whole words for search engines; letters are split only here. */
 function splitLetters(element: HTMLElement): void {
   const text = element.textContent!.trim();
   const parent = element.parentElement!;
@@ -85,7 +83,7 @@ function splitLetters(element: HTMLElement): void {
   );
 }
 
-/** Pragul la care apare un element. Lângă capătul paginii nu poate depăși cât se poate derula. */
+/** Capped to the scrollable distance, otherwise elements near the page end would never appear. */
 const startAt = (element: Element, viewport: number) => () =>
   Math.min(
     ScrollTrigger.maxScroll(window) - 40,
@@ -93,8 +91,8 @@ const startAt = (element: Element, viewport: number) => () =>
   );
 
 /**
- * Animația rulează o singură dată, la prima apariție. Fără `once: true`: la reîncărcarea paginii derulate,
- * ScrollTrigger își șterge declanșatoarele în timp ce le parcurge și toate animațiile se opresc.
+ * No `once: true` here: on a reload of a scrolled page, ScrollTrigger removes such triggers
+ * while iterating over them, throws, and every animation stops.
  */
 const onAppear = (trigger: Element, viewport: number) => ({
   trigger,
@@ -126,7 +124,6 @@ function heroIntro($$: QueryAll): void {
   });
 }
 
-/** Titluri, rânduri și tehnologii: apar o singură dată, când ajung în ecran. */
 function revealOnScroll($: Query, $$: QueryAll): void {
   $$('h2 .m>span').forEach((title) =>
     gsap.from(title, {
@@ -181,7 +178,7 @@ function revealOnScroll($: Query, $$: QueryAll): void {
   );
 }
 
-/** Barele pornesc cu aceeași viteză, deci cea optimizată termină de 2-5 ori mai repede. */
+/** Both bars run at the same speed, so the optimized one finishes 2-5 times sooner. */
 function speedRace($: Query, $$: QueryAll, intro: boolean): void {
   const chart = $('.oracle');
   const [before, twice, fiveTimes] = $$('.oracle u');
@@ -207,7 +204,6 @@ function speedRace($: Query, $$: QueryAll, intro: boolean): void {
   };
 }
 
-/** Anul mare de lângă titlu merge înapoi în timp pe măsura citirii. */
 function rollingYears($$: QueryAll): void {
   $$('.side .year').forEach((element) => {
     let shown = '';
@@ -247,7 +243,6 @@ function rollingYears($$: QueryAll): void {
   });
 }
 
-/** Linia se desenează odată cu derularea, iar punctul următor se aprinde când ajunge la el. */
 function wires($$: QueryAll): void {
   $$('.wire article').forEach((article) => {
     const dot = article.querySelector('.dot')!;
@@ -282,7 +277,6 @@ function wires($$: QueryAll): void {
   });
 }
 
-/** Barele de pe telefon se umplu pe măsura derulării. */
 function phoneBars($$: QueryAll): void {
   $$('.bara u').forEach((bar) =>
     gsap.fromTo(
@@ -302,10 +296,9 @@ function phoneBars($$: QueryAll): void {
   );
 }
 
-/** Culoarea fondului și linia din meniu urmează secțiunea curentă. */
 function sections($: Query, $$: QueryAll): void {
   const background = document.getElementById('fond');
-  // contactul contează și când nu mai poate urca până la mijlocul ecranului
+  // On tall screens the contact section never reaches the middle of the viewport
   const contactStart = startAt($('#contact'), 0.5);
 
   ['#work', '#projects', '#edu'].forEach((id, i) =>
