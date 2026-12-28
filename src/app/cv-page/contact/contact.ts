@@ -5,14 +5,13 @@ import { LANG, injectCv } from '../../shared/lang';
 import { Node } from '../../shared/node';
 import { SectionHead } from '../../shared/section-head';
 import { PATHS, SITE } from '../../site';
-import { Clock } from './clock';
 import { ContactForm } from './contact-form';
 import { CopyButton } from './copy-button';
 import { ICONS } from './icons';
 
 @Component({
   selector: 'footer[app-contact]',
-  imports: [Clock, ContactForm, CopyButton, Jump, Node, RouterLink, SectionHead],
+  imports: [ContactForm, CopyButton, Jump, Node, RouterLink, SectionHead],
   templateUrl: './contact.html',
 })
 export class Contact {

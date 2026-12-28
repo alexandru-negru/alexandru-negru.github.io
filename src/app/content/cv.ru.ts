@@ -247,7 +247,7 @@ export const CV_RU: Cv = {
   contact: {
     direct: 'Напрямую по почте',
     profiles: 'Профили и CV',
-    localTime: 'Время в Кишинёве, Молдова',
+    invite: 'Давайте работать вместе',
   },
   viewer: {
     back: 'Назад на страницу',
