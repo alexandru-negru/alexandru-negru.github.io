@@ -3,11 +3,12 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { Seo } from '../core/seo';
 import { LANG, injectCv, provideLang } from '../shared/lang';
+import { ThemeButton } from '../shared/theme-button';
 import { PATHS, SITE, cvFile } from '../site';
 
 @Component({
   selector: 'app-cv-file',
-  imports: [RouterLink],
+  imports: [RouterLink, ThemeButton],
   providers: [provideLang()],
   template: `
     <header class="w">
@@ -26,6 +27,7 @@ import { PATHS, SITE, cvFile } from '../site';
           </button>
         }
       </div>
+      <button app-theme></button>
       <a class="get" [href]="file()" download>{{ download }}</a>
     </header>
     <main class="w">

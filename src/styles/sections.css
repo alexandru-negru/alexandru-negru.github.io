@@ -106,7 +106,7 @@ body {
     background-color 0.3s var(--ease);
 }
 .dot.off {
-  border-color: #77807b;
+  border-color: var(--dot);
 }
 .head {
   display: flex;

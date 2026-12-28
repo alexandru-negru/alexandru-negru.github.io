@@ -16,7 +16,47 @@
   --g2: linear-gradient(135deg, #101214 0%, #111b27 55%, #143456 100%);
   --g4: linear-gradient(135deg, #163658 0%, #141817 48%, #45240f 100%);
   --g3: linear-gradient(135deg, #101211 0%, #151e19 55%, #21382b 100%);
+  --strong: #fff;
+  --accent: #ffb596;
+  --work-soft: rgba(245, 133, 73, 0.38);
+  --before: #7f8984;
+  --dot: #77807b;
+  --track: rgba(255, 255, 255, 0.11);
+  --gap: rgba(255, 255, 255, 0.2);
+  --field: rgba(255, 255, 255, 0.05);
+  --field-focus: rgba(255, 255, 255, 0.09);
+  --field-line: rgba(255, 255, 255, 0.4);
+  --shadow: rgba(0, 0, 0, 0.7);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eef0ef;
+  --plate: #dde2df;
+  --bar: #f4f6f5;
+  --ink: #151817;
+  --two: #39413d;
+  --mute: #4e5752;
+  --line: rgba(0, 0, 0, 0.18);
+  --work: #bd4a0c;
+  --proj: #1f62b8;
+  --edu: #587061;
+  --g0: linear-gradient(135deg, #d6e3f3 0%, #eff1f0 46%, #f6dfd0 100%);
+  --g1: linear-gradient(135deg, #f1f0ee 0%, #f5e8de 55%, #f2cdb4 100%);
+  --g2: linear-gradient(135deg, #eff1f3 0%, #e0e9f4 55%, #bdd4ef 100%);
+  --g4: linear-gradient(135deg, #c2d7f0 0%, #eef0ef 48%, #f3cfb7 100%);
+  --g3: linear-gradient(135deg, #eff1ef 0%, #e3ebe6 55%, #c6d8cd 100%);
+  --strong: #000;
+  --accent: #8f3607;
+  --work-soft: rgba(189, 74, 12, 0.35);
+  --before: #7c8681;
+  --dot: #7c8681;
+  --track: rgba(0, 0, 0, 0.1);
+  --gap: rgba(0, 0, 0, 0.15);
+  --field: rgba(255, 255, 255, 0.55);
+  --field-focus: rgba(255, 255, 255, 0.9);
+  --field-line: rgba(0, 0, 0, 0.45);
+  --shadow: rgba(0, 0, 0, 0.35);
 }
 * {
   box-sizing: border-box;
@@ -79,7 +119,7 @@ a {
   animation: redraw 0.6s var(--ease);
 }
 a:hover {
-  color: #ffb596;
+  color: var(--accent);
 }
 :focus-visible {
   outline: 3px solid var(--proj);
@@ -166,6 +206,31 @@ button:hover {
 }
 .lang > * + * {
   border-left: 1px solid var(--line);
+}
+.theme {
+  display: grid;
+  place-content: center;
+  width: 44px;
+  padding: 0;
+}
+nav .theme {
+  margin-left: -16px;
+}
+.theme svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme .moon,
+[data-theme='light'] .theme .sun {
+  display: none;
+}
+[data-theme='light'] .theme .moon {
+  display: block;
 }
 .lang a:hover,
 .lang [aria-current],

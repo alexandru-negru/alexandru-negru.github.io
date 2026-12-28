@@ -237,6 +237,7 @@ export const CV_EN: Cv = {
     result: '2\u2060-\u20605 times shorter',
   },
   actions: {
+    theme: 'Switch theme',
     email: 'Email me',
     view: 'View CV',
     download: 'Download CV',

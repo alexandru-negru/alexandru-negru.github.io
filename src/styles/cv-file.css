@@ -42,7 +42,7 @@ app-cv-file iframe {
   text-decoration: none;
 }
 .get:hover {
-  background: #fff;
+  background: var(--strong);
   color: var(--bg);
 }
 app-cv-file main .get {

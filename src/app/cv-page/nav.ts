@@ -2,16 +2,17 @@ import { Component, afterNextRender, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Jump } from '../shared/jump';
 import { LANG, injectCv } from '../shared/lang';
+import { ThemeButton } from '../shared/theme-button';
 import { LANGS, PATHS } from '../site';
 
 @Component({
   selector: 'nav[app-nav]',
-  imports: [Jump, RouterLink],
+  imports: [Jump, RouterLink, ThemeButton],
   host: { '[class.stuck]': 'stuck()', '(window:scroll)': 'update()' },
   template: `
     <div class="w">
       <a jump="work">{{ nav.work }}</a>
-      <a jump="projects">{{ nav.projects }}</a>
+      <a jump="projects" class="mid">{{ nav.projects }}</a>
       <a jump="skills" class="less">{{ nav.skills }}</a>
       <a jump="contact">{{ nav.contact }}</a>
       <div class="lang">
@@ -26,6 +27,7 @@ import { LANGS, PATHS } from '../site';
           >
         }
       </div>
+      <button app-theme></button>
       <u></u>
     </div>
   `,

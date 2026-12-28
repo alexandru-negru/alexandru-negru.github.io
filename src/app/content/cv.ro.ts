@@ -237,6 +237,7 @@ export const CV_RO: Cv = {
     result: 'de 2\u2060-\u20605 ori mai mic',
   },
   actions: {
+    theme: 'Schimbă tema',
     email: 'Scrie-mi',
     view: 'Vezi CV',
     download: 'Descarcă CV',

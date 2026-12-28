@@ -82,7 +82,7 @@ h1 {
   align-self: center;
   box-shadow:
     0 0 0 1px var(--line),
-    0 24px 48px -20px rgba(0, 0, 0, 0.7);
+    0 24px 48px -20px var(--shadow);
 }
 .pic picture {
   display: contents;
@@ -136,7 +136,7 @@ h1 {
   color: var(--bg);
 }
 .go .main:hover {
-  background: #fff;
+  background: var(--strong);
   color: var(--bg);
 }
 .go .pdf {

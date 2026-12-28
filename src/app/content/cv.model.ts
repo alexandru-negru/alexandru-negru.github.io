@@ -44,7 +44,10 @@ export interface Cv {
     now: string;
   };
   chart: Record<'caption' | 'before' | 'after' | 'result', string>;
-  actions: Record<'email' | 'view' | 'download' | 'source' | 'top' | 'copy' | 'copied', string>;
+  actions: Record<
+    'theme' | 'email' | 'view' | 'download' | 'source' | 'top' | 'copy' | 'copied',
+    string
+  >;
   contact: {
     direct: string;
     profiles: string;
