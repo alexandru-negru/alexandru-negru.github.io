@@ -111,7 +111,6 @@ export const CV_RU: Cv = {
         'NSwag',
       ],
       link: 'https://github.com/alexandru-negru/skillmap-server',
-      page: 'skillmap/',
     },
     {
       id: 'ws',
@@ -242,7 +241,6 @@ export const CV_RU: Cv = {
     email: 'Написать',
     view: 'Открыть CV',
     download: 'Скачать CV',
-    details: 'О проекте',
     source: 'Исходный код',
     top: 'Наверх',
     copy: 'Копировать адрес',

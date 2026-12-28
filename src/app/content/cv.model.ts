@@ -13,8 +13,6 @@ export interface Entry {
   points: string[];
   tech: string[];
   link?: string;
-  /** Page about the project, relative to the language path */
-  page?: string;
   chart?: boolean;
 }
 
@@ -47,7 +45,7 @@ export interface Cv {
   };
   chart: Record<'caption' | 'before' | 'after' | 'result', string>;
   actions: Record<
-    'theme' | 'email' | 'view' | 'download' | 'details' | 'source' | 'top' | 'copy' | 'copied',
+    'theme' | 'email' | 'view' | 'download' | 'source' | 'top' | 'copy' | 'copied',
     string
   >;
   contact: {

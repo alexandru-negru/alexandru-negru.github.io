@@ -1,5 +1,4 @@
 import { CVS } from './cv';
-import { SKILLMAP } from './skillmap';
 
 const shape = (value: unknown): unknown =>
   Array.isArray(value)
@@ -15,6 +14,5 @@ describe('CV content', () => {
     expect(shape(cv)).toEqual(shape(ro));
     expect(skills.length).toBe(roSkills.length);
     expect(languages.length).toBe(roLangs.length);
-    expect(shape(SKILLMAP[lang])).toEqual(shape(SKILLMAP.ro));
   });
 });

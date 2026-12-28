@@ -1,14 +1,12 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { Entry } from '../content/cv.model';
 import { NOW } from '../core/build-year';
-import { LANG, injectCv } from '../shared/lang';
-import { PATHS } from '../site';
+import { injectCv } from '../shared/lang';
 import { SpeedChart } from './speed-chart';
 
 @Component({
   selector: 'article[app-entry]',
-  imports: [RouterLink, SpeedChart],
+  imports: [SpeedChart],
   host: { '[attr.id]': 'entry().id', '[attr.data-y]': 'years()' },
   template: `
     <i class="seg"></i><i class="bead"></i><i class="dot"></i>
@@ -44,11 +42,8 @@ import { SpeedChart } from './speed-chart';
         <p class="tech">{{ entry().tech.join(', ') }}</p>
       }
       @if (entry().link; as link) {
-        <p class="soc">
-          @if (entry().page; as page) {
-            <a [routerLink]="home + page">{{ actions.details }}</a>
-          }
-          <a [href]="link" target="_blank" rel="noopener">{{ actions.source }}</a>
+        <p>
+          <a [href]="link" target="_blank" rel="noopener">{{ source }}</a>
         </p>
       }
     </div>
@@ -56,8 +51,7 @@ import { SpeedChart } from './speed-chart';
 })
 export class EntryNode {
   readonly entry = input.required<Entry>();
-  protected readonly actions = injectCv().actions;
-  protected readonly home = PATHS[inject(LANG)];
+  protected readonly source = injectCv().actions.source;
   private readonly thisYear = Math.floor(inject(NOW));
   protected readonly years = computed(() =>
     this.entry()
