@@ -1,0 +1,242 @@
+section {
+  padding-top: clamp(80px, 10vw, 136px);
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 24px 48px;
+  align-items: start;
+}
+h2 {
+  font-size: clamp(28px, 3.2vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.side {
+  position: sticky;
+  top: 96px;
+}
+.year {
+  display: none;
+  margin-top: 20px;
+  font-size: clamp(72px, 9vw, 120px);
+  line-height: 1;
+  height: 1em;
+  overflow: clip;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--c, var(--work));
+  font-variant-numeric: tabular-nums;
+}
+.move .year {
+  display: flex;
+}
+.year i {
+  display: block;
+  font-style: normal;
+}
+.year b {
+  display: block;
+  height: 1em;
+  font-weight: 500;
+}
+h3 {
+  font-size: 21px;
+  line-height: 28px;
+}
+
+body {
+  --c: var(--work);
+}
+/* Fiecare intrare isi are nodul si bucata ei de fir */
+.wire article {
+  position: relative;
+  padding: 0 0 56px 44px;
+}
+.wire article:last-child {
+  padding-bottom: 0;
+}
+.wire article::before,
+.seg {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 14px;
+  bottom: -14px;
+  width: 2px;
+  background: var(--line);
+}
+.wire article:last-child::before,
+.wire article:last-child .seg {
+  display: none;
+}
+.seg {
+  background: var(--c);
+  left: 8px;
+  width: 4px;
+  transform-origin: 50% 0;
+}
+.bead {
+  display: none;
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.move .bead {
+  display: block;
+}
+.wire article:last-child .bead {
+  display: none;
+}
+.dot {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--plate);
+  border: 3px solid var(--c);
+  z-index: 1;
+  transition:
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+.dot.off {
+  border-color: #77807b;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+time {
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 28px;
+  font-variant-numeric: tabular-nums;
+}
+time span {
+  white-space: nowrap;
+}
+.org {
+  color: var(--two);
+}
+.body > * + * {
+  margin-top: 12px;
+}
+.body .org {
+  margin-top: 0;
+}
+.body > p,
+.body > ul {
+  max-width: 66ch;
+}
+ul {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+li {
+  padding-left: 20px;
+  position: relative;
+  margin-bottom: 8px;
+}
+li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 10px;
+  height: 2px;
+  background: var(--mute);
+}
+.tech {
+  color: var(--mute);
+  font-size: 15px;
+}
+figure {
+  margin: 0;
+}
+.oracle {
+  background: var(--plate);
+  border-radius: 8px;
+  padding: 16px 20px 20px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.oracle figcaption {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  font-size: 15px;
+  color: var(--two);
+  margin-top: 8px;
+}
+.track {
+  height: 20px;
+  position: relative;
+}
+.track u {
+  position: absolute;
+  inset: 0 auto 0 0;
+  transform-origin: 0 50%;
+  border-radius: 2px;
+  text-decoration: none;
+}
+.track span {
+  position: absolute;
+  left: calc(50% + 12px);
+  line-height: 20px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.intro {
+  color: var(--two);
+  max-width: 62ch;
+  margin-bottom: 24px;
+}
+dl {
+  margin: 0;
+}
+dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 176px) minmax(0, 1fr);
+  gap: 0 24px;
+  padding: 14px 0;
+  position: relative;
+}
+dl div::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(var(--s, 1));
+  transform-origin: 0 0;
+}
+dt {
+  font-weight: 500;
+}
+dd {
+  margin: 0;
+  color: var(--two);
+}
+dd span {
+  display: inline-block;
+}
+.langs dd span {
+  display: inline;
+}

@@ -1,0 +1,43 @@
+<nav app-nav></nav>
+<div class="w">
+  <header app-hero class="top"></header>
+  <app-timeline />
+  <main>
+    <section id="work" class="split">
+      <app-section-head [heading]="cv.titles.work" [year]="year" />
+      <div class="wire">
+        @for (entry of cv.jobs; track entry.title) {
+          <article app-entry [entry]="entry"></article>
+        }
+      </div>
+    </section>
+    <section id="projects" class="split" style="--c: var(--proj)">
+      <app-section-head [heading]="cv.titles.projects" [year]="2025" />
+      <div class="wire">
+        @for (entry of cv.projects; track entry.title) {
+          <article app-entry [entry]="entry"></article>
+        }
+      </div>
+    </section>
+    <section id="skills" class="split">
+      <app-section-head [heading]="cv.titles.skills" />
+      <div>
+        <p class="intro">{{ cv.aiProfile }}</p>
+        <dl app-rows [rows]="cv.skills"></dl>
+      </div>
+    </section>
+    <section id="edu" class="split" style="--c: var(--edu)">
+      <app-section-head [heading]="cv.titles.education" [year]="2025" />
+      <div class="wire">
+        @for (entry of cv.education; track entry.title) {
+          <article app-entry [entry]="entry"></article>
+        }
+      </div>
+    </section>
+    <section class="split langs">
+      <app-section-head [heading]="cv.titles.languages" />
+      <dl app-rows [rows]="cv.languages"></dl>
+    </section>
+  </main>
+</div>
+<footer app-contact id="contact"></footer>

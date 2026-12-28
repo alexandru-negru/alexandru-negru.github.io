@@ -1,0 +1,163 @@
+/* Portocaliu = munca, albastru = proiecte, gri = studii, la fel in toata pagina */
+:root {
+  color-scheme: dark;
+  --bg: #101211;
+  --plate: #1b1f1d;
+  --bar: #141716;
+  --ink: #eff1ee;
+  --two: #c9cfcb;
+  --mute: #a9b1ac;
+  --line: rgba(255, 255, 255, 0.17);
+  --work: #f58549;
+  --proj: #74adf7;
+  --edu: #a3b8ab;
+  --g0: linear-gradient(135deg, #14202e 0%, #111413 46%, #2c1b12 100%);
+  --g1: linear-gradient(135deg, #121211 0%, #20160f 55%, #43230f 100%);
+  --g2: linear-gradient(135deg, #101214 0%, #111b27 55%, #143456 100%);
+  --g4: linear-gradient(135deg, #163658 0%, #141817 48%, #45240f 100%);
+  --g3: linear-gradient(135deg, #101211 0%, #151e19 55%, #21382b 100%);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: 88px;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    400 16px/24px 'IBM Plex Sans',
+    Arial,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  margin: 0;
+}
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s var(--ease);
+}
+[target='_blank']:not(.main, .mail) {
+  background: linear-gradient(var(--work), var(--work)) 0 calc(100% - 8px) / 100% 2px no-repeat;
+}
+.body a[target='_blank'] {
+  padding-bottom: 4px;
+  background-position: 0 100%;
+}
+@keyframes redraw {
+  0% {
+    background-size: 100% 2px;
+    background-position-x: 100%;
+  }
+  45% {
+    background-size: 0 2px;
+    background-position-x: 100%;
+  }
+  46% {
+    background-size: 0 2px;
+    background-position-x: 0;
+  }
+  100% {
+    background-size: 100% 2px;
+    background-position-x: 0;
+  }
+}
+[target='_blank']:not(.main, .mail):hover {
+  animation: redraw 0.6s var(--ease);
+}
+a:hover {
+  color: #ffb596;
+}
+:focus-visible {
+  outline: 3px solid var(--proj);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.w {
+  max-width: 1176px;
+  margin: auto;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+nav.stuck {
+  border-color: var(--line);
+  background: var(--bar);
+}
+nav .w {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  height: 64px;
+  position: relative;
+}
+nav a:not(.lang) {
+  padding: 10px 0;
+}
+nav a:first-child {
+  margin-left: auto;
+}
+nav u {
+  position: absolute;
+  left: 0;
+  bottom: 12px;
+  width: 100px;
+  height: 2px;
+  background: var(--work);
+  transform-origin: 0 0;
+  transform: scaleX(0);
+}
+button,
+.lang {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  height: 44px;
+  padding: 0 16px;
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease);
+}
+button:hover,
+.lang:hover {
+  background: var(--plate);
+  color: var(--ink);
+}
+.lang {
+  display: inline-flex;
+  align-items: center;
+}
+.lang abbr {
+  display: none;
+  text-decoration: none;
+}
+
+[tabindex='-1']:focus {
+  outline: none;
+}
+app-section-head,
+app-timeline {
+  display: block;
+}

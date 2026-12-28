@@ -1,0 +1,150 @@
+/* Fondul: albastru spre portocaliu, apoi culoarea sectiunii pe care o citesti */
+#fond,
+#fond i {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+#fond {
+  z-index: -1;
+  will-change: transform;
+  background: var(--g0);
+}
+#fond i {
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 0.9s var(--ease);
+}
+#fond i:nth-child(1) {
+  background: var(--g1);
+}
+#fond i:nth-child(2) {
+  background: var(--g2);
+}
+#fond i:nth-child(3) {
+  background: var(--g3);
+}
+#fond i:nth-child(4) {
+  background: var(--g4);
+}
+#fond.s1 i:nth-child(1),
+#fond.s2 i:nth-child(2),
+#fond.s3 i:nth-child(3),
+#fond.s4 i:nth-child(4) {
+  opacity: 1;
+}
+.top {
+  display: grid;
+  grid-template: 'h1 pic' auto 'txt pic' 1fr / minmax(0, 1fr) clamp(240px, 29vw, 336px);
+  gap: 24px 56px;
+  padding-block: clamp(24px, 3.4vw, 44px) clamp(36px, 4vw, 52px);
+}
+h1 {
+  grid-area: h1;
+  font-size: clamp(42px, 6.5vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.24em;
+  align-self: end;
+}
+.txt {
+  grid-area: txt;
+}
+.pic {
+  --z: 1;
+  grid-area: pic;
+  margin: 0;
+  aspect-ratio: 4/5;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--plate);
+  align-self: center;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 24px 48px -20px rgba(0, 0, 0, 0.7);
+}
+.pic picture {
+  display: contents;
+}
+.pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateY(var(--y, 0%)) scale(var(--z, 1));
+}
+.m {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+.m > span {
+  display: inline-block;
+}
+.say {
+  font-size: clamp(20px, 2.1vw, 24px);
+  line-height: 1.35;
+  font-weight: 500;
+  margin-bottom: 12px;
+  max-width: 26em;
+}
+.top p + p {
+  color: var(--two);
+  max-width: 60ch;
+}
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  margin-top: 24px;
+}
+.go a {
+  padding: 10px 0;
+}
+.go .main,
+.go .pdf {
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  transition: background-color 0.15s var(--ease);
+}
+.go .main {
+  background: var(--ink);
+  color: var(--bg);
+}
+.go .main:hover {
+  background: #fff;
+  color: var(--bg);
+}
+.go .pdf {
+  box-shadow: inset 0 0 0 1px var(--ink);
+  margin-left: -12px;
+}
+.go .pdf:hover {
+  background: var(--plate);
+  color: var(--ink);
+}
+.soc {
+  display: flex;
+  gap: 24px;
+}
+.note {
+  color: var(--two);
+  font-size: 15px;
+  margin-top: 12px;
+}
+.note:empty {
+  display: none;
+}
+
+/* Până pornește animația de intrare */
+.intro-wait .top,
+.intro-wait .axis {
+  visibility: hidden;
+}

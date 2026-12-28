@@ -1,0 +1,57 @@
+<div class="w">
+  <div class="split">
+    <app-section-head [heading]="cv.titles.contact">
+      <div app-clock class="ceas" role="img"></div>
+      <p>{{ cv.contact.localTime }}</p>
+    </app-section-head>
+    <div class="wire">
+      <article app-node>
+        <h3>{{ cv.form.title }}</h3>
+        <p>{{ cv.form.intro }}</p>
+        <form app-contact-form></form>
+      </article>
+      <article app-node>
+        <h3>{{ cv.contact.direct }}</h3>
+        <p class="adr">
+          <a class="mail" [href]="'mailto:' + site.email" target="_blank" rel="noopener"
+            ><span class="m" data-split
+              ><span>{{ site.email }}</span></span
+            ></a
+          >
+          <button
+            app-copy
+            [text]="site.email"
+            type="button"
+            class="cop"
+            aria-live="polite"
+          ></button>
+        </p>
+      </article>
+      <article app-node>
+        <h3>{{ cv.contact.profiles }}</h3>
+        <dl>
+          @for (profile of profiles; track profile.name) {
+            <div>
+              <dt>{{ profile.name }}</dt>
+              <dd>
+                <a [href]="profile.url" target="_blank" rel="noopener me">{{ profile.label }}</a>
+              </dd>
+            </div>
+          }
+          <div>
+            <dt>CV</dt>
+            <dd class="fis">
+              @for (file of files; track file.lang) {
+                <a class="lin" [href]="file.url" download>{{ file.label }}</a>
+              }
+            </dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+  </div>
+  <div class="jos">
+    <span>{{ site.name }}, {{ cv.role }}</span
+    ><a jump>{{ cv.actions.top }}</a>
+  </div>
+</div>

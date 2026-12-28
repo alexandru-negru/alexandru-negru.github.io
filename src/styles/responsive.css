@@ -1,0 +1,107 @@
+@media (max-width: 1140px) {
+  .long {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .top {
+    grid-template: 'pic h1' auto 'txt txt' auto/clamp(104px, 26vw, 200px) minmax(0, 1fr);
+    gap: 24px clamp(16px, 4vw, 32px);
+  }
+  h1 {
+    align-self: center;
+    font-size: clamp(40px, 11.6vw, 88px);
+  }
+  .pic {
+    border-radius: 10px;
+  }
+  .side {
+    position: static;
+  }
+  .move .year {
+    display: none;
+  }
+  .axis {
+    display: none;
+  }
+  .scurt {
+    display: block;
+  }
+}
+@media (max-width: 560px) {
+  nav .w {
+    gap: 18px;
+    height: 60px;
+  }
+  nav a:first-child {
+    margin-left: 0;
+  }
+  nav .less {
+    display: none;
+  }
+  nav .lang {
+    margin-left: auto;
+    padding: 0 12px;
+  }
+  .lang abbr {
+    display: inline;
+  }
+  .lang span {
+    display: none;
+  }
+  .go {
+    gap: 12px 16px;
+  }
+  .go .pdf {
+    margin-left: -6px;
+  }
+  .soc {
+    gap: 16px;
+  }
+  .wire article {
+    padding-left: 36px;
+    padding-bottom: 48px;
+  }
+  dl div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .langs dl div {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  .track span {
+    left: 0;
+    top: 22px;
+  }
+  .after {
+    margin-bottom: 22px;
+  }
+}
+@media (max-width: 380px) {
+  .scurt {
+    --et: 62px;
+    --sp: 12px;
+  }
+  .bara {
+    column-gap: 8px;
+  }
+  .bara > span {
+    font-size: 14px;
+  }
+}
+@media (max-width: 480px) {
+  form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

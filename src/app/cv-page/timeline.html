@@ -1,0 +1,55 @@
+<div class="axis" [attr.data-from]="from" [attr.data-to]="to" [attr.data-now]="now">
+  <div class="years">
+    @for (year of years; track $index) {
+      <span [style.left.%]="year.left">{{ year.label }}</span>
+    }
+    <div class="now" [style.left.%]="wide(now)">
+      <span>{{ text.now }}</span>
+    </div>
+  </div>
+  @for (lane of lanes; track lane.id) {
+    <div class="lane" [style.--c]="lane.color">
+      <b>{{ lane.label }}</b>
+      <div class="run">
+        @for (run of lane.runs; track run.id) {
+          <a
+            [jump]="run.target"
+            [class.end]="run.id === 'sk'"
+            [attr.data-a]="run.start"
+            [attr.data-b]="run.end"
+            [style.left.%]="run.left"
+            [style.width.%]="run.width"
+            >{{ run.name }}
+            @if (run.detail) {
+              <span class="long">{{ run.detail }}</span>
+            }
+          </a>
+        }
+        @for (dot of lane.dots; track dot) {
+          <i [style.left.%]="dot"></i>
+        }
+        @if (lane.id === 'edu') {
+          <span class="thesis" [style.left.%]="thesis"></span>
+        }
+      </div>
+    </div>
+  }
+</div>
+<div class="scurt">
+  <div class="scara">
+    <span>{{ from }}</span><span>{{ text.now }}</span>
+  </div>
+  @for (lane of lanes; track lane.id) {
+    <div class="grup" [style.--c]="lane.color">
+      <b>{{ lane.label }}</b>
+      <div>
+        @for (run of lane.rows; track run.id) {
+          <a class="bara" [jump]="run.target"
+            >{{ run.short }}<span>{{ run.period }}</span
+            ><i><u [style.left.%]="run.narrowLeft" [style.width.%]="run.narrowWidth"></u></i
+          ></a>
+        }
+      </div>
+    </div>
+  }
+</div>

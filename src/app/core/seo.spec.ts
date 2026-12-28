@@ -1,0 +1,26 @@
+import { DOCUMENT } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { Seo } from './seo';
+
+describe('Seo', () => {
+  it('replaces the tags when the language changes, without duplicates', () => {
+    const document = TestBed.inject(DOCUMENT);
+    const seo = TestBed.inject(Seo);
+    const canonical = () => document.querySelector('link[rel=canonical]')?.getAttribute('href');
+
+    seo.apply('ro');
+    expect(document.documentElement.lang).toBe('ro');
+    expect(canonical()).toBe('https://alexandrunegru54.github.io/');
+
+    seo.apply('en');
+    expect(document.documentElement.lang).toBe('en');
+    expect(canonical()).toBe('https://alexandrunegru54.github.io/en/');
+    expect(document.title).toContain('.NET and Angular');
+    expect(document.querySelectorAll('link[rel=alternate]').length).toBe(3);
+    expect(document.querySelectorAll('meta[name=description]').length).toBe(1);
+
+    const data = document.querySelectorAll('script[type="application/ld+json"]');
+    expect(data.length).toBe(1);
+    expect(JSON.parse(data[0].textContent!).mainEntity.name).toBe('Alexandru Negru');
+  });
+});

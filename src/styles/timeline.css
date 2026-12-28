@@ -1,0 +1,182 @@
+/* Axa 2017 - prezent */
+.axis {
+  position: relative;
+  padding-top: 36px;
+  --lab: 104px;
+}
+.years {
+  position: absolute;
+  inset: 0 0 0 var(--lab);
+  pointer-events: none;
+}
+.years > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--line);
+  padding-left: 8px;
+  font:
+    400 14px/20px 'IBM Plex Sans Condensed',
+    Arial,
+    sans-serif;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.lane {
+  display: grid;
+  grid-template-columns: var(--lab) minmax(0, 1fr);
+  align-items: end;
+  height: 72px;
+}
+.lane > b {
+  font-weight: 500;
+  line-height: 20px;
+  transform: translateY(-3px);
+}
+.run {
+  position: relative;
+  height: 100%;
+}
+.run a {
+  position: absolute;
+  bottom: 0;
+  height: 52px;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+  font:
+    500 15px/20px 'IBM Plex Sans Condensed',
+    Arial,
+    sans-serif;
+  color: var(--ink);
+}
+.long {
+  white-space: pre;
+}
+.run a.end {
+  justify-content: flex-end;
+  padding-right: 8px;
+}
+.run a.end + a {
+  padding-left: 10px;
+}
+.run a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 4px;
+  background: var(--c);
+  transition:
+    height 0.2s var(--ease),
+    bottom 0.2s var(--ease);
+}
+.run a,
+.run i,
+.thesis {
+  transition: opacity 0.25s var(--ease);
+}
+.dim {
+  opacity: 0.22;
+}
+.run a:hover::after,
+.run a:focus-visible::after {
+  height: 8px;
+  bottom: 2px;
+}
+.run i {
+  position: absolute;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--plate);
+  border: 3px solid var(--c);
+  z-index: 1;
+}
+.thesis {
+  position: absolute;
+  width: 4px;
+  margin-left: -2px;
+  bottom: 6px;
+  height: 72px;
+  background: repeating-linear-gradient(var(--proj) 0 5px, rgba(255, 255, 255, 0.2) 5px 9px);
+}
+.now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 2px solid var(--ink);
+  pointer-events: none;
+}
+.now span {
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: var(--ink);
+  color: var(--bg);
+  font:
+    500 14px/20px 'IBM Plex Sans Condensed',
+    Arial,
+    sans-serif;
+  padding: 0 8px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pe ecran ingust: cate un rand pentru fiecare, cu bara lui pe aceeasi scara 2017 - prezent */
+.scurt {
+  display: none;
+  --et: 76px;
+  --sp: 16px;
+}
+.scara {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 14px calc(var(--et) + var(--sp));
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.grup {
+  display: grid;
+  grid-template-columns: var(--et) minmax(0, 1fr);
+  gap: 0 var(--sp);
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.grup > b {
+  font-weight: 500;
+}
+.bara {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  padding-bottom: 18px;
+}
+.bara > span {
+  color: var(--mute);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.bara > i {
+  grid-column: 1/-1;
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.11);
+}
+.bara u {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: var(--c);
+  transform-origin: 0 50%;
+}
