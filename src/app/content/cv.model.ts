@@ -1,4 +1,4 @@
-export type Lang = 'ro' | 'en';
+export type Lang = 'ro' | 'en' | 'ru';
 export type LaneId = 'work' | 'proj' | 'edu';
 export type RunId = 'dev' | 'mt' | 'sk' | 'ws' | 'uni' | 'col';
 
@@ -23,6 +23,8 @@ export interface Row {
 
 export interface Cv {
   seo: { title: string; description: string };
+  /** Language of the PDF behind the main download button */
+  cvLang: 'ro' | 'en';
   role: string;
   tagline: string;
   profile: string;

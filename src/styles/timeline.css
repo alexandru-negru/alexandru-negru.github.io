@@ -16,6 +16,7 @@
   padding-left: 8px;
   font:
     400 14px/20px 'IBM Plex Sans Condensed',
+    'IBM Plex Sans',
     Arial,
     sans-serif;
   color: var(--mute);
@@ -47,6 +48,7 @@
   white-space: nowrap;
   font:
     500 15px/20px 'IBM Plex Sans Condensed',
+    'IBM Plex Sans',
     Arial,
     sans-serif;
   color: var(--ink);
@@ -121,6 +123,7 @@
   color: var(--bg);
   font:
     500 14px/20px 'IBM Plex Sans Condensed',
+    'IBM Plex Sans',
     Arial,
     sans-serif;
   padding: 0 8px;

@@ -36,7 +36,7 @@
     gap: 18px;
     height: 60px;
   }
-  nav a:first-child {
+  nav a[jump]:first-child {
     margin-left: 0;
   }
   nav .less {
@@ -44,12 +44,15 @@
   }
   nav .lang {
     margin-left: auto;
-    padding: 0 12px;
   }
-  .lang abbr {
-    display: inline;
+  .lang a {
+    padding: 0 9px;
   }
-  .lang span {
+  .lang [aria-current],
+  .lang [aria-current]:first-child + a {
+    border-left: 0;
+  }
+  .lang [aria-current] {
     display: none;
   }
   .go {

@@ -46,7 +46,7 @@ export class PageMotion {
   /** Letters are animated once the font is ready, waiting 1.2 seconds at most. */
   private fonts(): Promise<unknown> {
     const load = (weight: number) =>
-      this.document.fonts.load(`${weight} 16px "IBM Plex Sans"`, 'aș');
+      this.document.fonts.load(`${weight} 16px "IBM Plex Sans"`, this.document.title);
     return Promise.race([
       Promise.all([load(400), load(500)]).catch(() => undefined),
       new Promise((resolve) => setTimeout(resolve, 1200)),

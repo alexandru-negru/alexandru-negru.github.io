@@ -6,6 +6,7 @@ export const CV_EN: Cv = {
     description:
       'CV of Alexandru Negru, Full Stack Developer in Chișinău, Moldova: .NET, Angular, PostgreSQL, integrations and AI solutions. Experience, projects, skills and contact.',
   },
+  cvLang: 'en',
   role: 'Full Stack Developer',
   tagline:
     'I build .NET and Angular applications and connect them to the systems a company already runs',

@@ -1,5 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { LANG, injectCv } from '../shared/lang';
+import { Component } from '@angular/core';
+import { injectCv } from '../shared/lang';
 import { SITE, cvFile } from '../site';
 
 @Component({
@@ -40,5 +40,5 @@ import { SITE, cvFile } from '../site';
 export class Hero {
   protected readonly cv = injectCv();
   protected readonly site = SITE;
-  protected readonly file = cvFile(inject(LANG));
+  protected readonly file = cvFile(this.cv.cvLang);
 }

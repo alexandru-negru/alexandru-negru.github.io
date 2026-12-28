@@ -1,8 +1,8 @@
 # CV online
 
-CV-ul meu ca pagină web, în română (`/`) și engleză (`/en/`).
+CV-ul meu ca pagină web, în română (`/`), engleză (`/en/`) și rusă (`/ru/`).
 
-Angular cu prerendering: ambele pagini sunt generate ca HTML la build, deci pot fi găzduite static, pe GitHub Pages. Animațiile folosesc GSAP, încărcat separat și doar dacă vizitatorul nu a cerut mișcare redusă.
+Angular cu prerendering: toate paginile sunt generate ca HTML la build, deci pot fi găzduite static, pe GitHub Pages. Animațiile folosesc GSAP, încărcat separat și doar dacă vizitatorul nu a cerut mișcare redusă.
 
 ## Comenzi
 

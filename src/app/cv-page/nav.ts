@@ -2,6 +2,7 @@ import { Component, afterNextRender, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Jump } from '../shared/jump';
 import { LANG, injectCv } from '../shared/lang';
+import { LANGS, PATHS } from '../site';
 
 @Component({
   selector: 'nav[app-nav]',
@@ -13,25 +14,27 @@ import { LANG, injectCv } from '../shared/lang';
       <a jump="projects">{{ nav.projects }}</a>
       <a jump="skills" class="less">{{ nav.skills }}</a>
       <a jump="contact">{{ nav.contact }}</a>
-      <a
-        class="lang"
-        [routerLink]="other.path"
-        [attr.hreflang]="other.lang"
-        [attr.lang]="other.lang"
-        [attr.aria-label]="other.name"
-      >
-        <span>{{ other.name }}</span><abbr>{{ other.lang.toUpperCase() }}</abbr>
-      </a>
+      <div class="lang">
+        @for (lang of langs; track lang.code) {
+          <a
+            [routerLink]="paths[lang.code]"
+            [attr.hreflang]="lang.code"
+            [attr.lang]="lang.code"
+            [attr.aria-label]="lang.name"
+            [attr.aria-current]="lang.code === current ? 'page' : null"
+            >{{ lang.code.toUpperCase() }}</a
+          >
+        }
+      </div>
       <u></u>
     </div>
   `,
 })
 export class Nav {
   protected readonly nav = injectCv().nav;
-  protected readonly other =
-    inject(LANG) === 'ro'
-      ? { lang: 'en', name: 'English', path: '/en' }
-      : { lang: 'ro', name: 'Română', path: '/' };
+  protected readonly current = inject(LANG);
+  protected readonly langs = LANGS;
+  protected readonly paths = PATHS;
   protected readonly stuck = signal(false);
 
   constructor() {
