@@ -249,6 +249,7 @@ export const CV_EN: Cv = {
   contact: {
     direct: 'By email',
     profiles: 'Profiles and CV',
+    visits: 'Visit statistics without cookies, by Umami',
   },
   viewer: {
     back: 'Back to the page',

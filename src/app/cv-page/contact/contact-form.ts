@@ -1,4 +1,5 @@
 import { Component, DOCUMENT, inject, signal } from '@angular/core';
+import { Visits } from '../../core/visits';
 import { injectCv } from '../../shared/lang';
 import { CONTACT_FORM } from '../../site';
 import { EMPTY, Message, Messages, mailtoLink } from './message';
@@ -58,6 +59,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'openedMailApp' | 'failed';
 export class ContactForm {
   private readonly document = inject(DOCUMENT);
   private readonly messages = inject(Messages);
+  private readonly visits = inject(Visits);
   protected readonly text = injectCv().form;
   protected readonly draft = this.messages.draft;
   protected readonly status = signal<Status>('idle');
@@ -90,6 +92,7 @@ export class ContactForm {
     this.status.set('sending');
     const sent = await this.messages.send(message, this.text.subject);
     this.status.set(sent ? 'sent' : 'failed');
+    this.visits.event(sent ? 'Message sent' : 'Message failed');
     if (sent) this.draft.set(EMPTY);
   }
 }

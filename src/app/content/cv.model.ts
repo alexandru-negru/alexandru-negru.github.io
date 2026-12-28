@@ -51,6 +51,7 @@ export interface Cv {
   contact: {
     direct: string;
     profiles: string;
+    visits: string;
   };
   viewer: Record<'back' | 'noViewer' | 'open', string>;
   form: Record<

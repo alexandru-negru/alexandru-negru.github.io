@@ -17,6 +17,12 @@ export const CONTACT_FORM = {
   key: '20a853bd-5dfd-454b-85ff-43f26c197945',
 };
 
+/** Umami Cloud. The website id is public by design; nothing is loaded while it is empty. */
+export const VISITS = {
+  script: 'https://cloud.umami.is/script.js',
+  id: 'bd9b9fda-6877-49b9-893e-be69a3218715',
+};
+
 export const PATHS: Record<Lang, string> = { ro: '/', en: '/en/', ru: '/ru/' };
 
 export const LANGS: { code: Lang; name: string; locale: string }[] = [
