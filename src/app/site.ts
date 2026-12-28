@@ -5,7 +5,7 @@ export const SITE = {
   name: 'Alexandru Negru',
   email: 'alexandrunegru54@gmail.com',
   github: 'https://github.com/alexandru-negru',
-  linkedin: 'https://www.linkedin.com/in/negru-alexandru-6431b5209',
+  linkedin: 'https://www.linkedin.com/in/alexandru-negru-6431b5209',
 };
 
 /**
