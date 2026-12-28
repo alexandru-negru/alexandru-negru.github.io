@@ -41,15 +41,32 @@
   gap: 24px 56px;
   padding-block: clamp(24px, 3.4vw, 44px) clamp(36px, 4vw, 52px);
 }
-h1 {
+.name {
   grid-area: h1;
+  align-self: end;
+}
+.free {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  line-height: 20px;
+}
+.free::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--work);
+}
+h1 {
   font-size: clamp(42px, 6.5vw, 84px);
   line-height: 1;
   letter-spacing: -0.03em;
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.24em;
-  align-self: end;
 }
 .txt {
   grid-area: txt;
