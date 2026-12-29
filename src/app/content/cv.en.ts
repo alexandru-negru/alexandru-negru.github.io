@@ -4,7 +4,9 @@ export const CV_EN: Cv = {
   seo: {
     title: 'Alexandru Negru – Full Stack Developer, .NET and Angular',
     description:
-      'CV of Alexandru Negru, Full Stack Developer in Chișinău, Moldova: .NET, Angular, PostgreSQL, integrations and AI solutions. Experience, projects, skills and contact.',
+      'Full Stack Developer in Chișinău, Moldova, in IT since 2021. I build web applications with .NET, Angular and PostgreSQL, CRM systems, integrations and AI agents.',
+    keywords:
+      'Alexandru Negru, Negru Alexandru, Full Stack Developer, software developer Moldova, web developer Chisinau, .NET, C#, ASP.NET Core, Angular, PostgreSQL, CRM, API integrations, AI agents, chatbots',
   },
   cvLang: 'en',
   role: 'Full Stack Developer',

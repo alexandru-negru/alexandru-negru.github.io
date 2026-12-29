@@ -12,14 +12,15 @@ export class Seo {
 
   apply(lang: Lang, page: 'home' | 'cv' = 'home'): void {
     const isCv = page === 'cv';
-    const { description, ...seo } = CVS[lang].seo;
+    const { role, tagline, seo } = CVS[lang];
     const title = isCv ? `${SITE.name}, CV` : seo.title;
     const address = (code: Lang) => SITE.url + PATHS[code] + (isCv ? 'cv/' : '');
     const url = address(lang);
 
     this.document.documentElement.lang = lang;
     this.title.setTitle(title);
-    this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ name: 'description', content: seo.description });
+    this.meta.updateTag({ name: 'keywords', content: seo.keywords });
     this.meta.updateTag({ name: 'author', content: SITE.name });
     this.meta.updateTag({
       name: 'robots',
@@ -28,14 +29,14 @@ export class Seo {
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     const og = {
       type: 'profile',
-      title,
-      description,
+      title: isCv ? title : `${SITE.name} – ${role}`,
+      description: `${tagline}.`,
       url,
       image: SITE.url + '/og.jpg',
       'image:width': '1200',
       'image:height': '630',
       'image:type': 'image/jpeg',
-      'image:alt': `${SITE.name}, ${CVS[lang].role}`,
+      'image:alt': `${SITE.name}, ${role}`,
       site_name: SITE.name,
     };
     for (const [key, content] of Object.entries(og)) {

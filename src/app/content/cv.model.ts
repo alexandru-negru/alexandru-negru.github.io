@@ -22,7 +22,7 @@ export interface Row {
 }
 
 export interface Cv {
-  seo: { title: string; description: string };
+  seo: { title: string; description: string; keywords: string };
   /** PDF shown first on the CV page */
   cvLang: 'ro' | 'en';
   role: string;
