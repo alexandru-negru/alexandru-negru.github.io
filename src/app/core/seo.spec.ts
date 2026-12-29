@@ -20,6 +20,8 @@ describe('Seo', () => {
     expect(document.querySelectorAll('meta[property="og:locale"]').length).toBe(1);
     expect(document.querySelectorAll('meta[property="og:locale:alternate"]').length).toBe(2);
     expect(document.querySelectorAll('meta[name=description]').length).toBe(1);
+    expect(document.querySelectorAll('meta[name=keywords]').length).toBe(1);
+    expect(document.querySelectorAll('meta[property="og:description"]').length).toBe(1);
 
     const data = document.querySelectorAll('script[type="application/ld+json"]');
     expect(data.length).toBe(1);

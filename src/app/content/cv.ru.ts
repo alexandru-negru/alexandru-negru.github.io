@@ -4,7 +4,9 @@ export const CV_RU: Cv = {
   seo: {
     title: 'Alexandru Negru (Александру Негру) – Full Stack Developer, .NET и Angular',
     description:
-      'Резюме Alexandru Negru (Александру Негру), Full Stack Developer, Кишинёв, Молдова: .NET, Angular, PostgreSQL, интеграции и решения на базе ИИ. Опыт, проекты, навыки и контакты.',
+      'Full Stack разработчик из Кишинёва, в IT с 2021 года. Веб-приложения на .NET, Angular и PostgreSQL, CRM-системы, интеграции и ИИ-агенты.',
+    keywords:
+      'Alexandru Negru, Александру Негру, Full Stack разработчик, программист Кишинёв, веб-разработчик Молдова, .NET, C#, ASP.NET Core, Angular, PostgreSQL, CRM, интеграции API, ИИ-агенты, чат-боты',
   },
   cvLang: 'en',
   role: 'Full Stack Developer',
